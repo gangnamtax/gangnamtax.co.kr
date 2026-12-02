@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- images/og-profile.jpg 원본 (1200x630). 가운데 630x630 정사각형 = 얼굴 사진, 양옆 = 로고·이름(넓은 썸네일에서만 보임).
+     다시 만들기: scripts/make-og-main.ps1 og-profile -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body { font-family: 'Noto Sans KR', sans-serif; color: #fff; background: #1f2352; position: relative; }
+
+    /* 가운데 정사각형: 얼굴 사진 (사진 800x837 → 위쪽 기준으로 정사각형) */
+    .photo {
+        position: absolute; left: 285px; top: 0; width: 630px; height: 630px;
+        background: #c9ccd1 url(../images/profile.jpg) no-repeat center 0 / 630px auto;
+    }
+
+    /* 양옆 */
+    .side { position: absolute; top: 0; width: 285px; height: 630px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .side.l { left: 0; } .side.r { right: 0; }
+    .clover { width: 64px; height: 64px; margin-bottom: 18px; }
+    .brand { font-size: 44px; font-weight: 900; line-height: 1.1; letter-spacing: -1px; }
+    .brand small { display: block; font-size: 15px; font-weight: 500; color: #cbd5e1; letter-spacing: 3px; margin-top: 10px; }
+    .role { font-size: 22px; font-weight: 500; color: #8fb4e8; }
+    .name { font-size: 46px; font-weight: 900; letter-spacing: -1px; margin-top: 4px; }
+    .area { font-size: 18px; color: #cbd5e1; margin-top: 14px; line-height: 1.5; }
+
+    body.guide .photo { outline: 2px dashed #f87171; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="clover" viewBox="0 0 40 40">
+        <g fill="#8fb4e8">
+            <circle cx="20" cy="11" r="8"/><circle cx="11" cy="20" r="8"/>
+            <circle cx="29" cy="20" r="8"/><circle cx="20" cy="29" r="8"/>
+        </g>
+        <circle cx="20" cy="20" r="3" fill="#fff"/>
+    </symbol>
+</svg>
+
+<div class="side l">
+    <svg class="clover"><use href="#clover"/></svg>
+    <div class="brand">세무회계<br>강남<small>TAX&amp;CONSULTING</small></div>
+</div>
+<div class="photo" role="img" aria-label="대표세무사 김하원"></div>
+<div class="side r">
+    <div class="role">대표 세무사</div>
+    <div class="name">김하원</div>
+    <div class="area">강동구 · 천호역<br>세무사</div>
+</div>
+<script>if (location.search.includes('guide')) document.body.classList.add('guide');</script>
+</body>
+</html>

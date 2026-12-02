@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- images/og-main.jpg 원본 (1200x630). 로고·이름은 가운데 630x630 정사각형 안에만 배치.
+     다시 만들기: scripts/make-og-main.ps1 실행 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+        font-family: 'Noto Sans KR', sans-serif; color: #fff; background: #1f2352;
+        position: relative;
+    }
+    /* 양옆 배경: 사무실 사진을 어둡게 (정사각형으로 잘려도 상관없는 부분) */
+    .bg { position: absolute; inset: 0; background: url(../images/office-entrance.jpg) center 30% / cover; filter: blur(3px); transform: scale(1.03); }
+    .shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(23,26,63,.78) 0%, rgba(31,35,82,.97) 26%, #1f2352 37%, #1f2352 63%, rgba(31,35,82,.97) 74%, rgba(23,26,63,.78) 100%);
+    }
+
+    /* 가운데 정사각형 안전영역 */
+    .safe {
+        position: absolute; left: 285px; top: 0; width: 630px; height: 630px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 40px; text-align: center;
+    }
+    .photo {
+        width: 196px; height: 196px; border-radius: 50%; margin-bottom: 26px;
+        border: 4px solid #8fb4e8; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        background: #c9ccd1 url(../images/profile.jpg) no-repeat;
+        background-size: 330px auto; background-position: -64px -22px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .clover { width: 62px; height: 62px; }
+    .logo-row { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
+    .logo-left { display: flex; flex-direction: column; text-align: left; }
+    .logo-tagline { display: block; font-size: 15px; font-weight: 400; color: #cbd5e1; white-space: nowrap; line-height: 1.2; margin-bottom: 3px; }
+    .logo-front { font-size: 54px; font-weight: 700; line-height: 1; }
+    .logo-back { font-size: 80px; font-weight: 900; line-height: 1; }
+    .logo-sub { display: block; font-size: 15px; font-weight: 500; color: #cbd5e1; white-space: nowrap; line-height: 1.2; margin-top: 8px; }
+    .bl { display: inline-block; width: 0; height: 0; }
+
+    .divider { width: 56px; height: 3px; background: #8fb4e8; border-radius: 2px; margin: 24px 0 18px; }
+    .person { font-size: 32px; font-weight: 700; letter-spacing: -.5px; }
+    .person small { font-size: 22px; font-weight: 500; color: #8fb4e8; margin-right: 10px; }
+    .area { margin-top: 8px; font-size: 18px; color: #cbd5e1; letter-spacing: .5px; }
+
+    /* 확인용: ?guide 붙여 열면 정사각형 경계 표시 */
+    body.guide .safe { outline: 2px dashed #f87171; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="clover" viewBox="0 0 40 40">
+        <g fill="#8fb4e8">
+            <circle cx="20" cy="11" r="8"/><circle cx="11" cy="20" r="8"/>
+            <circle cx="29" cy="20" r="8"/><circle cx="20" cy="29" r="8"/>
+        </g>
+        <circle cx="20" cy="20" r="3" fill="#fff"/>
+    </symbol>
+</svg>
+
+<div class="bg"></div>
+<div class="shade"></div>
+
+<div class="safe">
+    <div class="photo" role="img" aria-label="대표세무사 김하원"></div>
+    <div class="brand-row">
+    <svg class="clover"><use href="#clover"/></svg>
+    <div class="logo-row">
+        <span class="logo-left">
+            <small class="logo-tagline fit-logo">납세자의 든든한 세무파트너<i class="bl"></i></small>
+            <span class="logo-front">세무회계<i class="bl"></i></span>
+            <span class="logo-sub fit-logo">TAX&amp;CONSULTING<i class="bl"></i></span>
+        </span>
+        <span class="logo-back">강남<i class="bl"></i></span>
+    </div>
+    </div>
+    <div class="divider"></div>
+    <div class="person"><small>대표</small>김하원 세무사</div>
+    <div class="area">강동구 · 천호역 세무사</div>
+</div>
+
+<script>
+    if (location.search.includes('guide')) document.body.classList.add('guide');
+    // index.html 의 fitLogoText 와 같은 계산
+    function fitLogoText() {
+        const textWidth = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+        const target = textWidth(document.querySelector('.logo-front'));
+        document.querySelectorAll('.fit-logo').forEach(el => {
+            el.style.letterSpacing = '0px'; el.style.marginRight = '0px';
+            const spacing = (target - textWidth(el)) / (el.textContent.length - 1);
+            el.style.letterSpacing = spacing + 'px'; el.style.marginRight = -spacing + 'px';
+        });
+        const front = document.querySelector('.logo-front');
+        const back = document.querySelector('.logo-back');
+        const [frontMark, subMark, backMark] = [...document.querySelectorAll('.bl')].slice(1);
+        const ctx = document.createElement('canvas').getContext('2d');
+        const glyph = (el, size, text) => {
+            const st = getComputedStyle(el); ctx.font = `${st.fontWeight} ${size}px ${st.fontFamily}`;
+            const m = ctx.measureText(text); return { up: m.actualBoundingBoxAscent, down: m.actualBoundingBoxDescent };
+        };
+        back.style.marginTop = '0px';
+        const frontTop = frontMark.getBoundingClientRect().top - glyph(front, parseFloat(getComputedStyle(front).fontSize), '세무회계').up;
+        const bottom = subMark.getBoundingClientRect().top;
+        const g100 = glyph(back, 100, '강남');
+        const size = (bottom - frontTop) / ((g100.up + g100.down) / 100) * 0.9;
+        if (size > 0) {
+            back.style.fontSize = size + 'px';
+            const backTop = backMark.getBoundingClientRect().top - glyph(back, size, '강남').up;
+            back.style.marginTop = (frontTop - backTop) + 'px';
+        }
+    }
+    fitLogoText();
+    document.fonts.ready.then(fitLogoText);
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>세무기장 계약서 전자서명 - 세무회계강남</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy: #1f2352; --gold: #b08d57; --ink: #1e293b; --muted: #64748b; --line: #cbd5e1; --bg: #eef1f6; --seal: #d0201c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; -webkit-text-size-adjust: 100%; }
+    header { background: var(--navy); color: #fff; padding: 14px 16px; text-align: center; border-bottom: 3px solid var(--gold); }
+    header b { font-size: 17px; letter-spacing: .5px; } header span { display: block; font-size: 12px; opacity: .75; margin-top: 2px; }
+    main { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,.08); padding: 24px 20px; }
+    .center { max-width: 420px; margin: 30px auto; text-align: center; }
+    .card h2 { margin: 0 0 8px; font-size: 19px; } .card p { color: #475569; line-height: 1.65; margin: 0 0 16px; font-size: 14px; }
+    .pin { width: 160px; font-size: 26px; letter-spacing: 10px; text-align: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-family: inherit; }
+    .btn { display: block; width: 100%; padding: 15px; border: none; border-radius: 10px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .btn:disabled { background: #94a3b8; cursor: default; }
+    .btn.ghost { background: #fff; color: #334155; border: 1px solid var(--line); }
+    .err { color: #dc2626; font-size: 14px; min-height: 20px; margin: 10px 0; }
+    .hidden { display: none !important; }
+    .notice { background: #fff8eb; border: 1px solid #f1d9a7; color: #7a5a1e; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+
+    /* 계약서 양식(문구·표·디자인)은 본인 확인 후 서버(Apps Script)에서 받아 옴 */
+    #pdfStage { position: fixed; left: -12000px; top: 0; width: 794px; }
+    /* ===== 서명 영역 ===== */
+    .panel { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(15,23,42,.08); padding: 20px 18px; margin-top: 8px; }
+    .panel h3 { margin: 0 0 12px; font-size: 17px; }
+    .agrees label { display: flex; gap: 9px; align-items: flex-start; padding: 9px 2px; border-bottom: 1px solid #f1f5f9; font-size: 14px; line-height: 1.5; cursor: pointer; }
+    .agrees label.all { font-weight: 700; border-bottom: 2px solid #e2e8f0; }
+    .agrees input { width: 19px; height: 19px; margin-top: 1px; flex: none; accent-color: var(--navy); }
+    .signbox { margin-top: 18px; }
+    .signbox .who { font-weight: 700; margin-bottom: 8px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tabs button { flex: 1; padding: 10px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; }
+    .tabs button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .pad { position: relative; border: 2px dashed var(--line); border-radius: 10px; background: #fafbfc; height: 180px; touch-action: none; }
+    .pad canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .pad .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #94a3b8; pointer-events: none; font-size: 15px; }
+    .row { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+    .row input { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; font-family: inherit; }
+    .row button { padding: 10px 14px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-family: inherit; cursor: pointer; }
+    .sealprev { display: flex; justify-content: center; padding: 12px; background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .sealprev img { width: 120px; height: 120px; }
+    .sealbox .drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px dashed var(--line); border-radius: 10px; background: #fafbfc; min-height: 180px; padding: 16px; text-align: center; color: #64748b; font-size: 14px; cursor: pointer; }
+    .sealbox .drop img { max-width: 170px; max-height: 170px; }
+    .sealbox .drop b { color: var(--navy); font-size: 15px; }
+    .sealbox input[type=file] { display: none; }
+    .done-icon { font-size: 46px; margin-bottom: 6px; }
+    /* 고객 정보 입력 */
+    .terms { background: #f1f5fb; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.7; margin-bottom: 18px; color: #334155; }
+    .iform h3 { font-size: 15px; margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; color: var(--navy); }
+    .iform h3:first-child { margin-top: 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    .grid2 .full { grid-column: 1 / -1; }
+    .iform label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .iform label small { font-weight: 400; color: #94a3b8; }
+    .iform input, .iform select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; }
+    .iform input:focus, .iform select:focus { outline: 2px solid #c7d2fe; border-color: #818cf8; }
+    .iform label.chk { display: flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; margin: 0; }
+    .iform label.chk input { width: 19px; height: 19px; flex: none; accent-color: var(--navy); }
+    .iform input:disabled { background: #f1f5f9; color: #94a3b8; }
+    .iform input[readonly] { background: #eef2f7; color: #0f172a; font-weight: 700; border-color: #d5dbe5; cursor: not-allowed; }
+    .iform input[readonly]:focus { outline: none; border-color: #d5dbe5; }
+    .iform .lock { font-weight: 400; color: #94a3b8; font-size: 12px; }
+    .iform .hint { font-size: 12.5px; color: #64748b; margin: 8px 0 0; line-height: 1.5; }
+    .linkbtn { background: none; border: none; color: var(--navy); text-decoration: underline; font-family: inherit; font-size: 14px; cursor: pointer; padding: 0; }
+    /* 날인 후 카카오톡으로 서류 보내기 */
+    .kakao { margin: 20px 0 16px; background: #fffbe6; border: 1px solid #f5e08a; border-radius: 12px; padding: 16px; text-align: left; }
+    .kakao b { font-size: 16px; } .kakao p { margin: 8px 0 12px; font-size: 14px; color: #475569; }
+    .kakao-btn { display: block; text-align: center; text-decoration: none; background: #fee500; color: #191919; border-radius: 10px; padding: 15px; font-weight: 700; font-size: 16px; }
+    .kakao-qr { text-align: center; margin-top: 12px; } .kakao-qr img { width: 180px; height: 180px; }
+    .doclist { margin: 6px 0 12px; padding: 0; list-style: none; font-size: 15px; line-height: 1.9; }
+    .doclist li b { display: inline-block; width: 1.6em; color: #92400e; }
+    .doclist small { color: #94a3b8; }
+    .mail-btn { display: block; text-align: center; text-decoration: none; background: #fff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 10px; padding: 13px; font-weight: 700; font-size: 15px; margin-top: 8px; }
+    .mail-addr { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 14px; color: #334155; }
+    .mail-addr b { font-size: 15px; color: #1f2352; user-select: all; }
+    .mail-addr button { border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .kakao .note { background: #fff; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; color: #334155; margin: 0 0 12px; }
+    /* 계약서 화면의 동의 칸: 누르면 ■로 체크됨, 아직 체크 안 한 칸은 노랗게 표시 (PDF에는 표시 안 됨) */
+    .applied { margin-top: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px; }
+    .applied p { margin: 0 0 12px; color: #065f46; font-size: 14px; line-height: 1.6; }
+    #docs .slot img { outline: 2px dashed transparent; }
+    .locked #docs .ck[data-ag] { cursor: default; }
+    #docs .ck[data-ag] { cursor: pointer; display: inline-block; min-width: 1.4em; text-align: center; border-radius: 3px; padding: 0 .1em; }
+    #docs .ck[data-ag]:not(.on) { background: #fef3c7; outline: 1.5px solid #f59e0b; }
+    #docs .ck[data-ag].miss { animation: blink .5s 3; }
+    @keyframes blink { 50% { background: #fca5a5; } }
+    .agrees label.all.miss { background: #fee2e2; border-radius: 8px; }
+    @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { main { padding: 14px 10px 32px; } }
+  </style>
+  <style id="docCss"></style>
+<script src="/visit.js" defer></script>
+</head>
+<body>
+  <header><b>세무회계강남</b><span>세무기장 계약서 전자서명</span></header>
+  <main>
+    <!-- 1. 본인 확인 -->
+    <section id="stepPin" class="card center">
+      <h2>본인 확인</h2>
+      <p>계약서를 받으실 분의 <b>휴대전화 번호 뒷 4자리</b>를 입력해 주세요.</p>
+      <form id="pinForm">
+        <input id="pin" class="pin" inputmode="numeric" maxlength="4" autocomplete="off" required>
+        <div class="err" id="pinErr"></div>
+        <button class="btn" id="pinBtn">확인</button>
+      </form>
+    </section>
+
+    <!-- 2. 고객이 직접 입력 (기장료·기간·출금일은 잠긴 칸, 서버도 원장님 값만 사용) -->
+    <section id="stepInfo" class="card hidden">
+      <h2>계약 정보 입력</h2>
+      <form id="infoForm" class="iform" autocomplete="off">
+        <h3>계약 조건</h3>
+        <div class="grid2">
+          <div><label for="tFee">월 기장수수료 <small>(부가세 포함)</small> <span class="lock">🔒 변경 불가</span></label><input id="tFee" readonly tabindex="-1"></div>
+          <div><label for="tTerm">계약기간 <span class="lock">🔒 변경 불가</span></label><input id="tTerm" readonly tabindex="-1"></div>
+          <div class="full"><label for="tPay">보수 지급방법 <span class="lock">🔒 변경 불가</span></label><input id="tPay" readonly tabindex="-1"></div>
+        </div>
+        <p class="hint">계약 조건이 상담 내용과 다르면 입력하지 마시고 010-4454-2429로 연락 주세요.</p>
+        <h3>사업자 정보</h3>
+        <div class="grid2">
+          <div><label for="fCeo">대표자명 *</label><input id="fCeo" maxlength="30" autocomplete="name"></div>
+          <div><label for="fMobile">휴대전화번호 *</label><input id="fMobile" inputmode="numeric" maxlength="13" placeholder="숫자만 입력" data-fmt="phone" autocomplete="off"></div>
+          <div><label for="fBizName">상호 *</label><input id="fBizName" maxlength="100"></div>
+          <div><label for="fBizNo">사업자등록번호 *</label><input id="fBizNo" inputmode="numeric" maxlength="12" placeholder="숫자 10자리" data-fmt="biz">
+            <label class="chk" style="margin-top:8px"><input type="checkbox" id="fBeforeReg"> 사업자등록 전입니다</label></div>
+          <div><label for="fRegNo">주민(법인)등록번호 *</label><input id="fRegNo" inputmode="numeric" maxlength="14" placeholder="숫자 13자리" data-fmt="reg"></div>
+          <div><label for="fTel">사업장 전화번호 *</label><input id="fTel" inputmode="numeric" maxlength="13" data-fmt="phone"></div>
+          <div class="full"><label for="fAddr">사업장 주소 *</label><input id="fAddr" maxlength="200"></div>
+        </div>
+        <div id="cmsFields">
+          <h3>CMS 자동이체 출금 통장</h3>
+          <div class="grid2">
+            <div><label for="fRelation">예금주와의 관계 *</label><select id="fRelation"><option>본인</option><option>배우자</option><option>부모</option><option>자녀</option><option>법인(회사) 통장</option><option>기타</option></select></div>
+            <div><label for="fHolder">예금주명 *</label><input id="fHolder" maxlength="50"></div>
+            <div><label for="fBankSel">은행 *</label><select id="fBankSel"><option value="">은행 선택</option></select>
+              <input id="fBankEtc" class="hidden" maxlength="30" placeholder="은행 이름 직접 입력" style="margin-top:8px"><input type="hidden" id="fBank"></div>
+            <div><label for="fAccount">계좌번호 *</label><input id="fAccount" inputmode="numeric" maxlength="24" placeholder="숫자만 입력" data-fmt="acct"></div>
+            <div><label for="fHolderBirth">예금주 생년월일 6자리 * <small>(법인·사업자 통장은 사업자번호)</small></label><input id="fHolderBirth" inputmode="numeric" maxlength="12" placeholder="예: 800101" data-fmt="birth"></div>
+            <div><label for="fHolderMobile">예금주 휴대번호 *</label><input id="fHolderMobile" inputmode="numeric" maxlength="13" data-fmt="phone"></div>
+          </div>
+          <p class="hint">모든 칸을 입력해 주세요. 신용카드 출금은 받지 않습니다(계좌만).<br>예금주가 본인이 아니면 다음 화면에서 예금주 서명을 한 번 더 받습니다.</p>
+        </div>
+        <div class="err" id="infoErr"></div>
+        <button class="btn" id="infoBtn">입력 완료 · 계약서 확인하기</button>
+      </form>
+    </section>
+
+    <!-- 3. 계약서 확인 + 서명 -->
+    <section id="stepDoc" class="hidden">
+      <div class="notice">아래 계약서 내용을 확인하시면서 노란 <b>□ 동의 칸을 눌러 체크</b>해 주시고, 맨 아래에서 서명해 주세요.<br>입력한 내용이 틀렸으면 <button type="button" class="linkbtn" id="editInfo">입력내용 수정하기</button>, 계약 조건이 다르면 010-4454-2429로 연락 주세요.</div>
+      <div id="docs"></div>
+      <div class="panel">
+        <h3>동의 및 서명</h3>
+        <div class="agrees" id="agrees"></div>
+        <div id="signMain" class="signbox"></div>
+        <div id="signHolder" class="signbox hidden"></div>
+        <div class="err" id="signErr"></div>
+        <button class="btn" id="submitBtn">서명 적용하기</button>
+        <div id="applied" class="applied hidden">
+          <p>✔ 서명이 계약서에 적용되었습니다.<br>위 계약서에 들어간 서명을 확인하신 뒤 <b>전송하기</b>를 눌러 주세요.</p>
+          <div class="err" id="sendErr"></div>
+          <button class="btn" id="sendBtn">전송하기</button>
+          <button class="btn ghost" id="resignBtn" style="margin-top:8px">다시 서명하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 완료 -->
+    <section id="stepDone" class="card center hidden">
+      <div class="done-icon">✅</div>
+      <h2>서명이 완료되었습니다</h2>
+      <p>서명하신 계약서가 세무회계강남에 전달되었습니다.<br><span id="doneMail"></span></p>
+      <div class="kakao">
+        <b>📎 마지막 단계: 서류 보내기</b>
+        <p>아래 서류를 사진으로 찍어 세무사 <b>카카오톡</b> 또는 <b>이메일</b>로 보내 주세요.</p>
+        <ul class="doclist">
+          <li><b>①</b>신분증</li>
+          <li><b>②</b>사업자등록증 <small>(사업자등록 전이면 등록 후)</small></li>
+          <li><b>③</b>통장사본</li>
+          <li><b>④</b>홈택스 아이디·비밀번호</li>
+        </ul>
+        <p class="note">이렇게 보내 주시면 <b>세무사 수임등록</b>이 진행되며, 진행하면서 <b>카카오톡 인증이 1회</b> 진행됩니다.</p>
+        <a class="kakao-btn" id="kakaoBtn" href="https://qr.kakao.com/talk/apHWPmXp2XOxAxSWs5ken36AMh0-" target="_blank" rel="noopener">카카오톡으로 서류 보내기</a>
+        <a class="mail-btn" id="mailBtn" href="mailto:gangnam_tax@naver.com">✉️ 이메일로 보내기</a>
+        <div class="mail-addr">이메일 주소 <b id="mailAddr">gangnam_tax@naver.com</b><button type="button" id="mailCopy">복사</button></div>
+        <div class="kakao-qr hidden" id="kakaoQr"><img src="/images/kakao-qr.png" alt="세무사 김하원 카카오톡 QR코드"><p>휴대폰 카메라로 QR코드를 찍으면<br>카카오톡 대화로 연결됩니다.</p></div>
+      </div>
+      <button class="btn ghost" id="dlBtn">서명본 PDF 내려받기</button>
+      <p style="margin-top: 16px; font-size: 13px;">문의: <a href="tel:010-4454-2429" style="color: #8a6d3b; font-weight: 700;">010-4454-2429</a></p>
+    </section>
+
+    <!-- 오류 -->
+    <section id="stepErr" class="card center hidden">
+      <h2>계약서를 열 수 없습니다</h2>
+      <p id="errMsg"></p>
+      <p>문의: <a href="tel:010-4454-2429" style="color: #8a6d3b; font-weight: 700;">010-4454-2429</a></p>
+    </section>
+  </main>
+  <div id="pdfStage" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+  // 구글 Apps Script 웹 앱 주소 (양도세계산기/js/login.js 와 같은 주소)
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyL-g8WPHabkFEKsiAut9mdJXYU4zNLJ6eDfiS0no6YC21JBb0_mSFdyCL5963W3BgWcQ/exec';
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const params = new URLSearchParams(location.search);
+  const ID = params.get('id') || '';
+  let C = null, PIN = '', OFFICE_SEAL = null, pdfBlob = null;
+
+  async function call(action, body) {
+    const res = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, id: ID, pin: PIN, ...body }) });
+    return res.json();
+  }
+  function showOnly(id) { ['stepPin', 'stepInfo', 'stepDoc', 'stepDone', 'stepErr'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0, 0); }
+  function fatal(msg) { $('errMsg').textContent = msg; showOnly('stepErr'); }
+
+  if (!/^[0-9a-f]{32}$/.test(ID)) fatal('링크가 올바르지 않습니다. 받으신 링크를 다시 눌러 주세요.');
+
+  // ===== 1. 본인 확인 =====
+  $('pin').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
+  $('pinForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    PIN = $('pin').value;
+    if (PIN.length !== 4) { $('pinErr').textContent = '4자리를 입력해 주세요.'; return; }
+    $('pinBtn').disabled = true; $('pinBtn').textContent = '확인 중...'; $('pinErr').textContent = '';
+    try {
+      const r = await call('contractGet');
+      if (!r.success) {
+        if (r.status === 403 || r.status === 429) $('pinErr').textContent = r.message; else fatal(r.message || '계약서를 불러오지 못했습니다.');
+        return;
+      }
+      await applyView(r);
+    } catch (err) {
+      console.error(err); $('pinErr').textContent = '서버와 통신하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } finally { $('pinBtn').disabled = false; $('pinBtn').textContent = '확인'; }
+  });
+
+  // ===== 계약서 양식 채우기 =====
+  // 서버가 보낸 양식(DOC_HTML)에 서명 이미지(data-sig)와 동의 표시(data-ag)만 넣음
+  let DOC_HTML = '';
+  function fillDocs(root, sig, ag) {
+    root.innerHTML = DOC_HTML;
+    root.querySelectorAll('[data-sig]').forEach(el => {
+      const img = sig[el.dataset.sig];
+      el.classList.toggle('need', !img);
+      if (img) { const im = new Image(); im.alt = ''; im.src = img; el.appendChild(im); }
+    });
+    root.querySelectorAll('[data-ag]').forEach(el => { const on = !!ag[el.dataset.ag]; el.textContent = on ? '■' : '□'; el.classList.toggle('on', on); });
+  }
+
+  // ===== 도장 그리기 (빨간 원형 인감) =====
+  async function makeSeal(name) {
+    try { await document.fonts.load('800 60px "Nanum Myeongjo"', name + '인지'); } catch (e) { /* 기본 글꼴 */ }
+    const S = 300, cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const g = cv.getContext('2d'), col = '#d0201c', font = n => `800 ${n}px "Nanum Myeongjo", "Batang", serif`;
+    g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 14;
+    g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 12, 0, Math.PI * 2); g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    let ch = [...String(name || '').replace(/\s/g, '')];
+    if (ch.length === 2) ch = [...ch, '지', '인']; else if (ch.length === 3) ch = [...ch, '인'];
+    if (ch.length === 4) {
+      // 오른쪽 줄 위→아래, 왼쪽 줄 위→아래 (도장 읽는 순서)
+      const pos = [[S * .67, S * .33], [S * .67, S * .68], [S * .33, S * .33], [S * .33, S * .68]];
+      g.font = font(96);
+      ch.forEach((c, i) => g.fillText(c, pos[i][0], pos[i][1]));
+    } else {
+      const text = ch.join('') + '인', n = [...text].length;
+      g.font = font(Math.min(110, Math.floor((S - 70) / n)));
+      g.fillText(text, S / 2, S / 2 + 4);
+    }
+    return cv.toDataURL('image/png');
+  }
+
+  // ===== 법인 도장 첨부 상자: 사진을 고르면 흰 바탕을 투명하게, 도장 부분만 잘라 냄 =====
+  function SealBox(root, title) {
+    const self = { img: null };
+    root.innerHTML = `<div class="who">${esc(title)}</div>
+      <div class="sealbox"><label class="drop"><input type="file" accept="image/*">
+        <span class="msg"><b>📷 법인 도장 사진 첨부</b><br>흰 종이에 법인 도장을 찍어 사진을 찍거나,<br>도장 이미지 파일을 골라 주세요.</span><img class="hidden" alt="첨부한 법인 도장"></label></div>
+      <div class="row"><span style="flex:1;color:#64748b;font-size:13px">흰 바탕은 자동으로 지워집니다.</span><button type="button" class="clear">다시 첨부</button></div>`;
+    const input = root.querySelector('input[type=file]'), prev = root.querySelector('.drop img'), msg = root.querySelector('.msg');
+    input.addEventListener('change', async () => {
+      const file = input.files[0]; if (!file) return;
+      if (file.size > 15 * 1024 * 1024) { alert('15MB 이하 사진을 골라 주세요.'); return; }
+      try {
+        self.img = await cleanSeal(file);
+        prev.src = self.img; prev.classList.remove('hidden'); msg.classList.add('hidden'); $('signErr').textContent = '';
+      } catch (e) { console.error(e); alert('사진을 읽지 못했습니다. 다른 사진을 골라 주세요.'); }
+      input.value = '';
+    });
+    root.querySelector('.clear').onclick = () => { self.img = null; prev.classList.add('hidden'); msg.classList.remove('hidden'); input.click(); };
+    self.image = () => self.img;
+    self.label = () => '법인 도장 첨부';
+    self.fit = () => {};
+    return self;
+  }
+  // 도장 사진 → 흰 바탕 투명, 잉크(빨강·검정) 부분만 남기고 여백 잘라 400px 이하 PNG
+  function cleanSeal(file) {
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => {
+        URL.revokeObjectURL(url);
+        const k = Math.min(1, 900 / Math.max(im.width, im.height)), W = Math.round(im.width * k), H = Math.round(im.height * k);
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const g = cv.getContext('2d'); g.drawImage(im, 0, 0, W, H);
+        const d = g.getImageData(0, 0, W, H), px = d.data;
+        // 종이 색: 사진 가장자리(테두리 3%)의 밝기·붉은 정도 평균 → 이보다 충분히 진하거나 붉은 곳만 도장으로 봄
+        const edge = Math.max(2, Math.round(Math.min(W, H) * 0.03));
+        let n = 0, bgMin = 0, bgRed = 0;
+        for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) {
+          if (x >= edge && x < W - edge && y >= edge && y < H - edge) continue;
+          const i = (y * W + x) * 4; bgMin += Math.min(px[i], px[i + 1], px[i + 2]); bgRed += px[i] - (px[i + 1] + px[i + 2]) / 2; n++;
+        }
+        bgMin /= n; bgRed /= n;
+        let x0 = W, y0 = H, x1 = -1, y1 = -1;
+        for (let i = 0; i < px.length; i += 4) {
+          const r = px[i], gg = px[i + 1], b = px[i + 2];
+          const red = (r - (gg + b) / 2) - bgRed, dark = (bgMin - 25) - Math.min(r, gg, b);   // 종이 밝기 차이(그림자)는 25까지 무시
+          const raw = Math.max(red * 2.2, dark * 1.8);
+          const a = raw < 45 ? 0 : Math.min(255, (raw - 45) * 1.5);
+          px[i + 3] = a;
+          if (a > 60) { const p = i / 4, x = p % W, y = (p - x) / W; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        }
+        if (x1 < 0) { no(new Error('도장이 보이지 않음')); return; }
+        g.putImageData(d, 0, 0);
+        const m = 6, cw = x1 - x0 + 1 + m * 2, ch = y1 - y0 + 1 + m * 2, s2 = Math.min(1, 400 / Math.max(cw, ch));
+        const out = document.createElement('canvas'); out.width = Math.round(cw * s2); out.height = Math.round(ch * s2);
+        out.getContext('2d').drawImage(cv, x0 - m, y0 - m, cw, ch, 0, 0, out.width, out.height);
+        ok(out.toDataURL('image/png'));
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); no(new Error('사진을 열 수 없음')); };
+      im.src = url;
+    });
+  }
+
+  // ===== 서명 상자 (손글씨 서명) =====
+  function SignBox(root, title) {
+    const self = { drawn: false };
+    root.innerHTML = `<div class="who">${esc(title)}</div>
+      <div class="pad"><canvas></canvas><div class="ph">여기에 서명해 주세요</div></div>
+      <div class="row"><span style="flex:1;color:#64748b;font-size:13px">손가락이나 마우스로 성함을 써 주세요.</span><button type="button" class="clear">다시 쓰기</button></div>`;
+    const cv = root.querySelector('canvas'), ctx = cv.getContext('2d'), ph = root.querySelector('.ph');
+    function fit() {
+      const r = cv.getBoundingClientRect(); if (!r.width) return;
+      const k = window.devicePixelRatio || 1; cv.width = r.width * k; cv.height = r.height * k;
+      ctx.setTransform(k, 0, 0, k, 0, 0); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 3.2; ctx.strokeStyle = '#111';
+      self.drawn = false; ph.classList.remove('hidden');
+    }
+    let last = null;
+    const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); last = pt(e); ph.classList.add('hidden'); ctx.beginPath(); ctx.arc(last[0], last[1], 1.4, 0, 7); ctx.fillStyle = '#111'; ctx.fill(); });
+    cv.addEventListener('pointermove', e => { if (!last) return; const p = pt(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; self.drawn = true; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { last = null; }));
+    root.querySelector('.clear').onclick = fit;
+    self.fit = fit;
+    let w = 0; window.addEventListener('resize', () => { const r = cv.getBoundingClientRect().width; if (r && r !== w && !self.drawn) { w = r; fit(); } });
+    fit(); requestAnimationFrame(() => { if (!self.drawn) fit(); });   // 바로 크기를 맞추고, 이미 그린 서명은 지우지 않음
+    // 서명 이미지: 손글씨는 여백을 잘라 냄
+    self.image = () => {
+      if (!self.drawn) return null;
+      const { width: W, height: H } = cv, px = ctx.getImageData(0, 0, W, H).data;
+      let x0 = W, y0 = H, x1 = 0, y1 = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 <= x0) return null;
+      const m = 8, out = document.createElement('canvas'); out.width = x1 - x0 + m * 2; out.height = y1 - y0 + m * 2;
+      out.getContext('2d').drawImage(cv, x0 - m, y0 - m, out.width, out.height, 0, 0, out.width, out.height);
+      return out.toDataURL('image/png');
+    };
+    self.label = () => '손글씨 서명';
+    return self;
+  }
+
+  // ===== 서버가 보낸 화면 정보 적용: 입력 전이면 입력 칸, 입력이 끝났으면 계약서 =====
+  let FIELDS = {};
+  const won = n => Number(n || 0).toLocaleString('ko-KR');
+  async function applyView(r) {
+    C = r.info; FIELDS = r.fields || {}; $('docCss').textContent = r.css || '';
+    if (!r.filled) { startInfo(); return; }
+    DOC_HTML = r.html;
+    OFFICE_SEAL = r.seal || await makeSeal(C.officeSealName);
+    startDoc();
+  }
+
+  // ===== 2. 고객 정보 입력 =====
+  const FMAP = { ceo: 'fCeo', mobile: 'fMobile', bizName: 'fBizName', bizNo: 'fBizNo', regNo: 'fRegNo', tel: 'fTel', addr: 'fAddr', relation: 'fRelation',
+    holder: 'fHolder', bank: 'fBank', account: 'fAccount', holderBirth: 'fHolderBirth', holderMobile: 'fHolderMobile' };
+  // 법인이면 입력 칸 이름을 법인용으로 (개인은 원래 이름)
+  const LABELS = {
+    fCeo: ['대표자명 *', '대표이사 *'], fBizName: ['상호 *', '법인명 *'], fRegNo: ['주민(법인)등록번호 *', '법인등록번호 *'],
+    fTel: ['사업장 전화번호 *', '회사 전화번호 *'], fAddr: ['사업장 주소 *', '본점 소재지 *']
+  };
+  function applyLabels() {
+    const corp = C.kind === '법인';
+    Object.entries(LABELS).forEach(([id, t]) => { const l = document.querySelector(`label[for="${id}"]`); if (l) l.textContent = t[corp ? 1 : 0]; });
+    $('fRegNo').placeholder = corp ? '숫자 13자리 (법인등록번호)' : '숫자 13자리';
+  }
+  function startInfo() {
+    applyLabels();
+    $('tFee').value = `${won(C.fee)}원`;
+    $('tTerm').value = C.termText || C.term || '';
+    $('tPay').value = `${C.hasCms ? 'CMS 자동이체' : '계좌이체'} · 매월 ${Number(C.payDay) || 5}일`;
+    $('cmsFields').classList.toggle('hidden', !C.hasCms);
+    Object.entries(FMAP).forEach(([k, id]) => { if (FIELDS[k] != null && FIELDS[k] !== '') $(id).value = FIELDS[k]; });
+    document.querySelectorAll('#infoForm input[data-fmt]').forEach(el => { el.value = FMT[el.dataset.fmt](el.value.replace(/\D/g, '')); });
+    $('fBeforeReg').checked = !!FIELDS.beforeReg; syncBeforeReg();
+    setBank($('fBank').value);
+    document.querySelectorAll('#infoForm input[data-fmt]').forEach(el => { el.value = FMT[el.dataset.fmt](el.value.replace(/\D/g, '')); });
+    if (!$('fCeo').value) $('fCeo').value = C.ceo || '';
+    if (C.kind === '법인') { if (C.hasCms && !FIELDS.holder && !$('fHolder').value) $('fRelation').value = '법인(회사) 통장'; }
+    else if (C.hasCms && !$('fHolder').value) $('fHolder').value = C.ceo;
+    showOnly('stepInfo');
+  }
+  $('infoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    syncBank();
+    const fields = Object.fromEntries(Object.entries(FMAP).map(([k, id]) => [k, $(id).value.trim()]));
+    fields.beforeReg = $('fBeforeReg').checked;
+    const err = $('infoErr'), digits = v => v.replace(/\D/g, '');
+    err.textContent = '';
+    // 모든 칸 필수: 처음 빠진(또는 틀린) 칸을 알려 주고 그 칸으로 이동
+    const corp = C.kind === '법인';
+    const CHECKS = [
+      ['ceo', corp ? '대표이사 성함을 입력해 주세요.' : '대표자명을 입력해 주세요.', v => !!v],
+      ['mobile', '휴대전화번호를 입력해 주세요. (예: 010-1234-5678)', v => /^01\d{8,9}$/.test(digits(v))],
+      ['bizName', corp ? '법인명을 입력해 주세요.' : '상호를 입력해 주세요.', v => !!v],
+      ['bizNo', '사업자등록번호 10자리를 입력해 주세요. (사업자등록 전이면 「사업자등록 전입니다」에 체크)', v => fields.beforeReg || digits(v).length === 10],
+      ['regNo', corp ? '법인등록번호 13자리를 입력해 주세요.' : '주민(법인)등록번호 13자리를 입력해 주세요.', v => digits(v).length === 13],
+      ['tel', corp ? '회사 전화번호를 입력해 주세요.' : '사업장 전화번호를 입력해 주세요.', v => /^0\d{8,10}$/.test(digits(v))],
+      ['addr', corp ? '본점 소재지를 입력해 주세요.' : '사업장 주소를 입력해 주세요.', v => !!v]
+    ];
+    if (C.hasCms) CHECKS.push(
+      ['relation', '예금주와의 관계를 선택해 주세요.', v => !!v],
+      ['holder', '예금주명을 입력해 주세요.', v => !!v],
+      ['bank', '은행을 선택해 주세요.', v => !!v],
+      ['account', '계좌번호를 입력해 주세요.', v => digits(v).length >= 8],
+      ['holderBirth', '예금주 생년월일 6자리(법인·사업자 통장은 사업자번호 10자리)를 입력해 주세요.', v => [6, 10].includes(digits(v).length)],
+      ['holderMobile', '예금주 휴대번호를 입력해 주세요.', v => /^01\d{8,9}$/.test(digits(v))]);
+    const bad = CHECKS.find(([k, , ok]) => !ok(fields[k]));
+    if (bad) { err.textContent = bad[1]; (bad[0] === 'bank' ? ($('fBankSel').value === '기타' ? $('fBankEtc') : $('fBankSel')) : $(FMAP[bad[0]])).focus(); return; }
+    const btn = $('infoBtn'); btn.disabled = true; btn.textContent = '계약서를 만드는 중...';
+    try {
+      const r = await call('contractFill', { fields });
+      if (!r.success) { err.textContent = r.message || '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+      await applyView(r);
+    } catch (x) {
+      console.error(x); err.textContent = '서버와 통신하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } finally { btn.disabled = false; btn.textContent = '입력 완료 · 계약서 확인하기'; }
+  });
+  $('editInfo').addEventListener('click', startInfo);
+
+  // 은행 선택 ↔ 숨은 칸(fBank), 기타는 직접 입력
+  function syncBank() { const v = $('fBankSel').value; $('fBank').value = v === '기타' ? $('fBankEtc').value.trim() : v; }
+  function setBank(name) {
+    if (!name) { $('fBankSel').value = ''; }
+    else if (BANKS[name] && name !== '기타') { $('fBankSel').value = name; }
+    else { $('fBankSel').value = '기타'; $('fBankEtc').value = name; }
+    $('fBankEtc').classList.toggle('hidden', $('fBankSel').value !== '기타');
+  }
+  $('fBankSel').addEventListener('change', () => {
+    $('fBankEtc').classList.toggle('hidden', $('fBankSel').value !== '기타');
+    const a = $('fAccount'); a.value = FMT.acct(a.value.replace(/\D/g, '')); syncBank();
+  });
+  $('fBankEtc').addEventListener('input', syncBank);
+  // 사업자등록 전: 사업자등록번호 칸을 비우고 잠금
+  function syncBeforeReg() { const on = $('fBeforeReg').checked; $('fBizNo').disabled = on; if (on) $('fBizNo').value = ''; }
+  $('fBeforeReg').addEventListener('change', syncBeforeReg);
+
+  // 번호 칸: 숫자만 받고 정해진 자리수까지만, 자리에 맞춰 대시 자동 입력
+  // 은행별 계좌번호 형식 [숫자 개수, [앞, 가운데, ... 자리수]] — 첫 번째가 대표 형식
+  const BANKS = {
+    'KB국민은행': [[14, [6, 2, 6]], [12, [3, 2, 4, 3]]],
+    '신한은행': [[12, [3, 3, 6]], [11, [3, 2, 6]]],
+    '우리은행': [[13, [4, 3, 6]]],
+    '하나은행': [[14, [3, 6, 5]]],
+    'NH농협은행': [[13, [3, 4, 4, 2]], [14, [6, 2, 6]], [11, [3, 2, 6]]],
+    'IBK기업은행': [[14, [3, 6, 2, 3]]],
+    '카카오뱅크': [[13, [4, 2, 7]]],
+    '토스뱅크': [[12, [4, 4, 4]]],
+    '케이뱅크': [[12, [3, 3, 6]]],
+    'SC제일은행': [[11, [3, 2, 6]]],
+    '우체국': [[14, [6, 2, 6]]],
+    '새마을금고': [[13, [4, 4, 4, 1]]],
+    '수협은행': [], '신협': [], '부산은행': [], '대구은행(iM뱅크)': [], '경남은행': [], '광주은행': [], '전북은행': [],
+    '제주은행': [], 'KDB산업은행': [], '한국씨티은행': [], '기타': []
+  };
+  Object.keys(BANKS).forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b === '기타' ? '기타 (직접 입력)' : b; $('fBankSel').appendChild(o); });
+  function cutBy(d, parts) { const out = []; let i = 0; for (const n of parts) { if (i >= d.length) break; out.push(d.slice(i, i + n)); i += n; } if (i < d.length) out.push(d.slice(i)); return out.join('-'); }
+  const FMT = {
+    acct: d => {
+      const rules = BANKS[$('fBankSel').value] || [];
+      if (!rules.length) return d.slice(0, 20);              // 자리 규칙을 모르는 은행은 숫자만
+      d = d.slice(0, 16);                                    // 자리수는 자르지 않음 (규칙보다 긴 계좌도 있음)
+      const hit = rules.find(([n]) => n === d.length);       // 자리수가 맞는 형식, 입력 중에는 대표 형식(첫 번째)
+      return cutBy(d, (hit || rules[0])[1]);
+    },
+    biz: d => (d = d.slice(0, 10), d.length > 5 ? `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d),
+    reg: d => (d = d.slice(0, 13), d.length > 6 ? `${d.slice(0, 6)}-${d.slice(6)}` : d),
+    birth: d => (d = d.slice(0, 10), d.length > 6 ? FMT.biz(d) : d),
+    phone: d => {
+      d = d.slice(0, 11);
+      if (d.startsWith('02')) return d.length > 9 ? `02-${d.slice(2, 6)}-${d.slice(6, 10)}` : d.length > 5 ? `02-${d.slice(2, 5)}-${d.slice(5)}` : d.length > 2 ? `02-${d.slice(2)}` : d;
+      return d.length > 10 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length > 6 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+    }
+  };
+  document.querySelectorAll('#infoForm input[data-fmt]').forEach(el => {
+    const f = () => { el.value = FMT[el.dataset.fmt](el.value.replace(/\D/g, '')); };
+    el.addEventListener('input', f); el.addEventListener('blur', f);
+  });
+
+  // ===== 3. 계약서 화면 =====
+  let mainBox, holderBox;
+  const AG = () => Object.fromEntries([...document.querySelectorAll('#agrees input[data-k]')].map(x => [x.dataset.k, x.checked]));
+  function draw() { fillDocs($('docs'), { office: OFFICE_SEAL }, AG()); }
+  // 계약서 안의 □ 칸을 누르면 아래 동의 체크와 함께 ■/□ 바뀜
+  $('docs').addEventListener('click', e => {
+    if (APPLIED) return;
+    const el = e.target.closest('[data-ag]'); if (!el) return;
+    const box = document.querySelector(`#agrees input[data-k="${el.dataset.ag}"]`); if (!box) return;
+    box.checked = !box.checked; box.onchange();
+  });
+
+  function startDoc() {
+    const items = [['privacy', '[필수] 개인정보 수집 및 이용에 동의합니다.'], ['contract', '[필수] 세무기장 계약 내용을 확인했으며 계약 체결에 동의합니다.']];
+    if (C.hasCms) items.push(['cmsPrivacy', '[필수] CMS 출금이체 개인정보 수집 및 이용에 동의합니다.'], ['cmsThird', '[필수] 개인정보 제3자 제공에 동의합니다.'],
+      ['cmsFinance', '[필수] 금융거래정보 제공 및 출금이체 서비스 약관에 동의합니다.']);
+    $('agrees').innerHTML = `<label class="all"><input type="checkbox" id="agAll"> 필수 동의 모두 동의</label>` +
+      items.map(([k, t]) => `<label><input type="checkbox" data-k="${k}"> ${t}</label>`).join('');
+    const boxes = [...document.querySelectorAll('#agrees input[data-k]')];
+    $('agAll').onchange = e => { boxes.forEach(b => b.checked = e.target.checked); $('agAll').closest('label').classList.remove('miss'); draw(); };
+    boxes.forEach(b => b.onchange = () => { $('agAll').checked = boxes.every(x => x.checked); draw(); });
+    draw();
+    showOnly('stepDoc');
+    mainBox = C.kind === '법인'
+      ? SealBox($('signMain'), `위임인${C.hasCms ? '·신청인' : ''} 날인: ${C.bizName || ''} (법인 도장)`)
+      : SignBox($('signMain'), `위임인${C.hasCms ? '·신청인' : ''} 서명: ${C.ceo}`);
+    holderBox = null; $('signHolder').classList.add('hidden');
+    APPLIED = null; setApplied(false);
+    if (C.needHolder) {
+      $('signHolder').classList.remove('hidden');
+      holderBox = SignBox($('signHolder'), `예금(카드)주 서명: ${C.holder}`);
+    }
+  }
+
+  // ===== 4. 서명 적용 후 전송 (PDF 만들기) =====
+  function fitPage(p) {
+    let fs = parseFloat(getComputedStyle(p).fontSize);
+    while (p.scrollHeight > p.clientHeight + 1 && fs > 7) { fs -= 0.2; p.style.fontSize = fs + 'px'; }
+  }
+  async function buildPdf(sig) {
+    const stage = $('pdfStage');
+    fillDocs(stage, sig, APPLIED ? APPLIED.ag : AG());
+    await document.fonts.ready;
+    await Promise.all([...stage.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    const pages = [...stage.querySelectorAll('.page')];
+    // 주소·특약이 길어 A4 한 장을 넘으면 글자를 조금씩 줄여 반드시 한 장에 맞춤
+    pages.forEach(fitPage);
+    for (let i = 0; i < pages.length; i++) {
+      const canvas = await html2canvas(pages[i], { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      if (i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
+    }
+    pdf.setProperties({ title: `세무기장 계약서 - ${C.bizName || C.ceo}`, author: '세무회계강남', subject: '세무기장 계약서 전자서명본' });
+    stage.innerHTML = '';
+    return pdf;
+  }
+
+  $('submitBtn').addEventListener('click', async () => {
+    const err = $('signErr'); err.textContent = '';
+    const ag = AG();
+    if (!Object.values(ag).every(Boolean)) {
+      const n = Object.values(ag).filter(x => !x).length;
+      err.textContent = `아직 체크하지 않은 동의 칸이 ${n}개 있습니다. 계약서의 노란 □ 칸을 눌러 체크하시거나, 위의 「필수 동의 모두 동의」를 체크해 주세요.`;
+      $('agAll').closest('label').classList.add('miss');
+      document.querySelectorAll('#docs .ck[data-ag]:not(.on)').forEach(x => x.classList.add('miss'));
+      $('agrees').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const sig = { main: mainBox.image(), holder: holderBox ? holderBox.image() : null, office: OFFICE_SEAL };
+    if (!sig.main) { err.textContent = C.kind === '법인' ? '법인 도장 사진을 첨부해 주세요.' : '서명란에 서명해 주세요.'; return; }
+    if (holderBox && !sig.holder) { err.textContent = '예금(카드)주 서명도 해 주세요.'; return; }
+    // 서명을 계약서에 넣어 보여 주고, 확인 후 [전송하기]
+    APPLIED = { sig, ag };
+    fillDocs($('docs'), sig, ag);
+    setApplied(true);
+    const slot = document.querySelector('#docs [data-sig="main"]');
+    if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  let APPLIED = null;
+  function setApplied(on) {
+    $('stepDoc').classList.toggle('locked', on);
+    ['signMain', 'signHolder', 'submitBtn', 'agrees'].forEach(id => { if (id !== 'signHolder' || holderBox) $(id).classList.toggle('hidden', on); });
+    $('applied').classList.toggle('hidden', !on);
+    $('sendErr').textContent = '';
+  }
+  $('resignBtn').addEventListener('click', () => {
+    APPLIED = null; setApplied(false); draw();
+    mainBox.fit(); if (holderBox) holderBox.fit();
+    $('signMain').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('sendBtn').addEventListener('click', async () => {
+    if (!APPLIED) return;
+    const { sig } = APPLIED, err = $('sendErr'); err.textContent = '';
+    const btn = $('sendBtn'); btn.disabled = true; $('resignBtn').disabled = true; btn.textContent = '계약서를 만드는 중...';
+    try {
+      const pdf = await buildPdf(sig);
+      pdfBlob = pdf.output('blob');
+      btn.textContent = '보내는 중...';
+      const b64 = pdf.output('datauristring').split(',')[1];
+      const method = mainBox.label() + (holderBox ? ` / 예금주 ${holderBox.label()}` : '');
+      const r = await call('contractSign', { pdf: b64, method });
+      if (!r.success) { err.textContent = r.message || '보내지 못했습니다. 010-4454-2429로 연락 주세요.'; return; }
+      $('doneMail').textContent = C.email ? `서명본은 ${C.email} 으로도 보내드렸습니다.` : '아래 버튼으로 서명본을 내려받아 보관해 주세요.';
+      showOnly('stepDone');
+    } catch (e) {
+      console.error(e); err.textContent = '서버와 통신하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } finally { btn.disabled = false; $('resignBtn').disabled = false; btn.textContent = '전송하기'; }
+  });
+
+  // 카카오톡: 휴대폰은 카카오톡으로 바로 이동, PC는 QR코드를 보여 줌 (홈페이지 카톡상담과 같은 주소)
+  $('kakaoBtn').addEventListener('click', e => {
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+    e.preventDefault(); $('kakaoQr').classList.remove('hidden');
+  });
+
+  // 이메일로 보내기: 메일 앱을 열고 제목에 상호·대표자를 넣어 둠, 주소는 복사도 가능
+  $('mailBtn').addEventListener('click', () => {
+    const who = C ? `${C.bizName ? C.bizName + ' · ' : ''}${C.ceo}` : '';
+    $('mailBtn').href = 'mailto:gangnam_tax@naver.com?subject=' + encodeURIComponent(`[기장 서류] ${who}`) +
+      '&body=' + encodeURIComponent('① 신분증\n② 사업자등록증\n③ 통장사본\n④ 홈택스 아이디·비밀번호\n\n(사진·파일을 첨부해 주세요)');
+  });
+  $('mailCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('gangnam_tax@naver.com'); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('mailAddr')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    $('mailCopy').textContent = '복사됨';
+  });
+
+  $('dlBtn').addEventListener('click', () => {
+    if (!pdfBlob) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob);
+    a.download = `세무기장계약서_${(C.bizName || C.ceo).replace(/[\\/:*?"<>|]/g, '')}.pdf`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  </script>
+</body>
+</html>

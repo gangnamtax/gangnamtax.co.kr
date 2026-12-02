@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>세무회계강남 자금조달계획서 작성하기</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="주택취득자금 조달 및 입주계획서(부동산 거래신고 등에 관한 법률 시행규칙 별지 제1호의3서식) 작성 도우미 - 공동명의 매수인별 작성, 소계·합계 자동 계산, 총 거래금액 대조, 첨부서류 안내 - 세무회계강남">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/images/icon-180.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #f4f6fa; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #1e293b; margin: 0; padding: 40px 20px; }
+    .wrapper { max-width: 1440px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(15,23,42,.06); border: 1px solid #e2e8f0; border-top: 3px solid #b08d57; padding: 24px 32px; }
+    .eyebrow { display: block; font-size: 12px; font-weight: 500; color: #a08452; letter-spacing: .5px; margin-bottom: 4px; }
+    .header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+    .header h1 small { font-size: 17px; font-weight: 500; color: #64748b; margin-left: 2px; }
+    .back-home { display: inline-block; font-size: 13px; color: #64748b; text-decoration: none; margin-bottom: 10px; }
+    .back-home:hover { color: #8a6d3b; }
+
+    
+  </style>
+  <style data-ui-css="0"></style>
+  <style>.form-group { margin-bottom: 8px; min-width: 0; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 3px; }
+    
+  </style>
+  <style data-ui-css="1"></style>
+  <style>input, select { width: 100%; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; outline: none; background: #fff; font-family: inherit; color: inherit; height: 32px; }
+    input[type="checkbox"], input[type="radio"] { height: auto; width: auto; margin: 0; }
+    input[data-money] { text-align: right; }
+    input:focus, select:focus { border-color: #8a6d3b; box-shadow: 0 0 0 3px rgba(138,109,59,.12); }
+    
+  </style>
+  <style data-ui-css="2"></style>
+  <style>.btn { border: none; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    
+  </style>
+  <style data-ui-css="3"></style>
+  <style>.btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    /* ---------- 법정서식 미리보기: 원본 서식(한글 파일 → PDF → SVG)을 그대로 깔고 값만 좌표에 얹음 ---------- */
+    
+  </style>
+  <style data-ui-css="4"></style>
+  <style>@media (max-width: 600px) {
+      body { padding: 16px; }
+      .header { padding: 18px 16px; flex-direction: column; align-items: flex-start; }
+      }
+  </style>
+  <style data-ui-css="5"></style>
+  <style>.auth-buttons { display: flex; align-items: center; gap: 8px; }
+    .btn-logout { background: #fff; color: #8a6d3b; border: 1px solid #8a6d3b; padding: 8px 14px; font-size: 13px; }
+    .btn-logout:hover { background: #8a6d3b; color: #fff; }
+    #planStatus:empty { display: none; }
+    .lock-wrap { position: relative; }
+    .lock-overlay { position: absolute; inset: 0; z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding: 160px 20px 20px;
+      background: rgba(255,255,255,0.95); border-radius: 12px; }
+    .lock-box { position: sticky; top: 160px; text-align: center; }
+    .lock-box h3 { color: #1e293b; font-weight: 700; font-size: 18.7px; margin: 0 0 18px; }
+    .lock-box p { color: #666; font-size: 16px; line-height: 1.5; margin: 0 0 20px; }
+    .lock-btns { display: flex; gap: 10px; justify-content: center; }
+    .btn-login { background-color: #8a6d3b; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13.3px; font-family: inherit; }
+    .btn-login:hover { background-color: #74592e; }
+    .lock-box .btn-outline { padding: 8px 16px; border-radius: 6px; font-weight: bold; font-size: 13.3px; }
+    
+  </style>
+  <style data-ui-css="6"></style>
+  <style>.modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); display: none; justify-content: center; align-items: center; z-index: 100; padding: 16px; }
+    .modal-content { background: #fff; padding: 28px; border-radius: 12px; width: 400px; max-width: 100%; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,.15); max-height: 90vh; overflow-y: auto; }
+    .modal-content .close-btn { position: absolute; top: 12px; right: 16px; font-size: 22px; cursor: pointer; color: #94a3b8; }
+    .modal-content input { height: 40px; }
+    .modal-tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 20px; }
+    .tab-btn { flex: 1; padding: 10px; background: none; border: none; font-size: 16px; font-weight: bold; cursor: pointer; color: #888; font-family: inherit; }
+    .tab-btn.active { color: #8a6d3b; border-bottom: 2px solid #8a6d3b; margin-bottom: -2px; }
+    
+  </style>
+  <style data-ui-css="7"></style>
+  <style>@page { size: A4; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .back-home, .header, .form-card, .actions, .lock-overlay, .modal, .buyer-cap { display: none !important; }
+      }
+  </style>
+  <style data-ui-css="8"></style>
+  
+<script src="/visit.js" defer></script>
+<script src="../js/form-tools.js"></script>
+</head>
+<body data-ui-page="fundingform">
+  <div class="wrapper">
+    <a href="/" class="back-home">← 세무회계강남 홈</a>
+    <div class="header">
+      <div>
+        <span class="eyebrow">세무회계강남</span>
+        <h1>자금조달계획서 작성하기 <small>주택취득자금 조달 및 입주계획서</small></h1>
+      </div>
+      <div class="auth-buttons" id="authButtons">
+        <a id="adminLink" href="../양도세계산기/admin.html" style="display:none"></a>
+        <span id="planStatus" style="font-size:12px;color:#8a6d3b;font-weight:600"></span>
+        <button type="button" id="loginBtn" class="btn-login" onclick="openModal('login')" style="display:none">로그인</button>
+        <button type="button" id="signupBtn" class="btn btn-outline" onclick="openModal('signup')" style="display:none;padding:8px 16px;font-size:13.3px;border-radius:6px">회원가입</button>
+        <button type="button" id="logoutBtn" class="btn btn-logout" onclick="handleLogout()" style="display:none">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="lock-wrap locked" id="lockWrap">
+    <div id="lockOverlay" class="lock-overlay">
+      <div class="lock-box">
+        <div id="lockChecking"><h3>로그인 상태 확인 중...</h3></div>
+        <div id="lockLogin" style="display:none">
+          <h3>로그인 후 이용 가능합니다</h3>
+          <p>회원가입 후 로그인하시면 자금조달계획서를 작성하실 수 있습니다.</p>
+          <div class="lock-btns">
+            <button type="button" class="btn-login" onclick="openModal('login')">로그인</button>
+            <button type="button" class="btn-outline" onclick="openModal('signup')">회원가입</button>
+          </div>
+        </div>
+        <div id="lockReady" style="display:none">
+          <h3>자금조달계획서 작성 서비스 준비 중</h3>
+          <p>더 나은 서비스로 곧 찾아뵙겠습니다.</p>
+          <a href="/" class="btn btn-outline" style="text-decoration:none;display:inline-block">홈으로 가기</a>
+        </div>
+        <div id="lockWait" style="display:none">
+          <div id="applyBefore">
+            <h3>인가 신청 후 이용 가능합니다</h3>
+            <p id="waitInfo" style="margin-bottom:6px">자금조달계획서 작성하기 이용권을 계좌이체로 결제하시면 확인 후 승인해 드립니다.</p>
+            <p id="applyPlan" style="font-weight:700;color:#1e293b;margin-bottom:18px"></p>
+            <button type="button" class="btn-login" onclick="applyAccess()" style="padding:12px 24px">인가 신청하기</button>
+          </div>
+          <div id="applyAfter" style="display:none">
+            <h3>아래 계좌로 입금해 주세요</h3>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:12px auto;max-width:360px;text-align:left;line-height:1.8;font-size:15px">
+              <div><span style="color:#64748b">입금 계좌</span> <strong id="bankLine" style="white-space:nowrap"></strong></div>
+              <div><span style="color:#64748b">예금주</span> <strong id="bankHolder"></strong></div>
+              <div><span style="color:#64748b">금액</span> <strong id="bankAmount"></strong></div>
+            </div>
+            <p style="font-size:14px;margin-bottom:6px">입금자명은 가입하신 이름과 같게 해주세요.<br>입금 확인 후 승인되면 바로 이용하실 수 있습니다.</p>
+          </div>
+          <p style="font-size:14px">문의: <a href="tel:010-4454-2429" style="color:#8a6d3b;font-weight:600">010-4454-2429</a></p>
+        </div>
+        <div id="lockPay" style="display:none"><h3>이용권 결제 후 이용 가능합니다</h3><p id="planInfo"></p></div>
+      </div>
+    </div>
+        <div class="ui-slot" data-ui-slot="0"></div>
+      </div>
+  </div>
+
+  <div id="authModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 100;">
+    <div class="modal-content" style="background: white; padding: 30px; border-radius: 12px; width: 420px; max-width: 94vw; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-height: 90vh; overflow-y: auto;">
+      <span class="close-btn" onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; font-size: 22px; cursor: pointer; color: #999;">&times;</span>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" id="loginTabBtn" onclick="switchTab('login')">로그인</button>
+        <button type="button" class="tab-btn" id="signupTabBtn" onclick="switchTab('signup')">회원가입</button>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label>아이디 (이메일)</label>
+          <input type="text" id="loginId" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>비밀번호</label>
+          <input type="password" id="loginPw" required>
+        </div>
+        <button type="submit" class="btn btn-login" style="width: 100%; padding: 12px;">로그인</button>
+      </form>
+      <form id="signupForm" onsubmit="handleSignup(event)" style="display: none;">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>이름</label>
+          <input type="text" id="signupName" placeholder="홍길동" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>연락처 (휴대폰 번호)</label>
+          <input type="text" id="signupPhone" placeholder="010-0000-0000" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>아이디 (이메일)</label>
+          <div style="display: flex; gap: 5px;">
+            <input type="text" id="signupId" placeholder="example@email.com" style="flex: 1;" required>
+            <button type="button" class="btn btn-outline" onclick="sendVerificationCode()" style="white-space: nowrap; font-size: 12px; padding: 8px;">인증요청</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>인증번호 입력</label>
+          <div style="display: flex; gap: 5px;">
+            <input type="text" id="verifyCodeInput" placeholder="6자리 입력" style="flex: 1;">
+            <button type="button" class="btn btn-outline" onclick="verifyEmailCode()" style="white-space: nowrap; font-size: 12px; padding: 8px;">인증확인</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>비밀번호</label>
+          <input type="password" id="signupPw" required>
+        </div>
+        <button type="submit" class="btn btn-login" style="width: 100%; padding: 12px;">가입 완료</button>
+      </form>
+    </div>
+  </div>
+  <div id="result" style="display:none"></div>
+
+
+  <!-- 다른 계산기와 같은 회원 로그인 + 이 서식만의 인가(이용권). 인가 신청 · 승인 대기 화면은 login.js가 채움 -->
+  <script>window.CALC_PRODUCT = 'fundingform';</script>
+  <script src="../양도세계산기/js/login.js?v=20261202ui"></script>
+  <script>
+    const baseUpdateUi = updateUi;
+    updateUi = function (user, plan, paymentEnabled, bank) {
+      baseUpdateUi(user, plan, paymentEnabled, bank);
+      document.getElementById('lockReady').style.display = 'none';
+      const paid = !!user && !!user.paid;
+      document.getElementById('lockWrap').classList.toggle('locked', !paid);
+      if (paid && window.formRecalc) window.formRecalc();
+    };
+  </script>
+</body>
+</html>

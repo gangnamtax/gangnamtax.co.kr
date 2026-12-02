@@ -1,0 +1,5 @@
+.env
+node_modules/
+data/
+apps-script/
+미리보기_기장계약서/
