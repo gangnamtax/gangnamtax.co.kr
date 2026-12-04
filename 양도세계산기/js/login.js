@@ -48,6 +48,8 @@ function showLoading(text) {
 }
 
 function hideLoading() {
+  // 계산기 화면을 받아오는 중이면 동그라미를 끄지 않음 ('로그인 중...'에서 화면이 뜰 때까지 이어서 돎)
+  if (typeof calcUi !== 'undefined' && calcUi.state === 'loading') return;
   const box = document.getElementById('appLoading');
   if (box) box.classList.remove('show');
 }
@@ -417,16 +419,21 @@ function syncCalcUi(paid, args) {
   if (calcUi.state === 'detached') { attachCalcUi_(); return; }
   if (calcUi.state !== 'none') return;
   calcUi.state = 'loading';
-  uiSlotMessage_('계산기 화면을 불러오는 중입니다...');
+  // 로그인 동그라미가 떠 있으면 그대로 이어서 돌리고, 없으면(저장된 로그인으로 페이지를 연 경우) 새로 띄움
+  const spinning = document.getElementById('appLoading');
+  if (!(spinning && spinning.classList.contains('show'))) showLoading('불러오는 중...');
+  uiSlotMessage_('');
   api('/api/ui', { page }).then(({ ok, data }) => {
     if (!ok || !data.html) throw new Error((data && data.message) || '화면을 받지 못했습니다.');
     mountCalcUi_(data.html);
     calcUi.state = 'mounted';
+    hideLoading();
     // 화면 스크립트가 들어온 뒤 한 번 더 화면 상태를 맞춤 (서식 페이지의 첫 계산 등)
     setTimeout(() => updateUi(...calcUi.args), 0);
   }).catch(err => {
     console.error('계산기 화면 불러오기 실패:', err);
     calcUi.state = 'none';
+    hideLoading();
     uiSlotMessage_(`계산기 화면을 불러오지 못했습니다. (${err.message}) 새로고침(Ctrl+F5) 후 다시 시도해 주세요.`);
   });
 }
