@@ -231,7 +231,7 @@ ${NAV}
                 <div class="col-meta"><span class="col-cat">${esc(col.cat)}</span><time datetime="${isoDate(col.date)}">${esc(col.date)}</time></div>
                 <h1>${esc(col.title)}</h1>
                 <p class="lead">${esc(col.description)}</p>
-                <div class="byline"><img src="/images/profile.jpg" alt="김하원 세무사" width="44" height="44" loading="lazy"><div><strong>김하원 세무사</strong><span>세무회계강남 대표세무사</span></div></div>
+                <div class="byline"><img src="/images/강동구-세무사-김하원.jpg" alt="김하원 세무사" width="44" height="44" loading="lazy"><div><strong>김하원 세무사</strong><span>세무회계강남 대표세무사</span></div></div>
             </header>
             ${toc.length >= 3 ? `<nav class="toc" aria-label="목차"><strong>목차</strong><ol>${toc.map(t => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ol></nav>` : ''}
             <div class="article-body">
