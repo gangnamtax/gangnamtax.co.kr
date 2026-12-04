@@ -156,7 +156,7 @@ const HEAD_COMMON = `
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/column/column.css">
     <link rel="alternate" type="application/rss+xml" title="세무회계강남 세무사 칼럼" href="${SITE}/column/rss.xml">
-    <script src="/visit.js" defer></script>`;
+    <script src="/visit.js?v=2" defer></script>`;
 
 const NAV = `
     <nav class="nav">
