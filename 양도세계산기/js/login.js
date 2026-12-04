@@ -104,16 +104,23 @@ async function appsScriptApi(path, body) {
 // ==========================================
 // 확인이 끝나기 전에는 로그인 버튼을 숨겨 두어, 저장된 로그인이 있는데 로그인 창이 열리는 일을 막음
 document.addEventListener('DOMContentLoaded', async () => {
-  const me = await checkServer();
-  if (!me) {
-    showComingSoon();
-    return;
-  }
-  if (new URLSearchParams(window.location.search).get('payment')) {
-    await handlePaymentRedirect();
-    await refreshUser();
-  } else {
-    await refreshUser(me);
+  // 저장된 로그인이 있으면(다른 페이지에서 돌아온 경우 등) 처음부터 '불러오는 중...' 동그라미를 띄우고
+  // 계산기 화면이 다 들어올 때까지 그대로 이어서 돌림 (hideLoading 은 화면을 받는 중이면 끄지 않음)
+  if (getToken()) showLoading('불러오는 중...');
+  try {
+    const me = await checkServer();
+    if (!me) {
+      showComingSoon();
+      return;
+    }
+    if (new URLSearchParams(window.location.search).get('payment')) {
+      await handlePaymentRedirect();
+      await refreshUser();
+    } else {
+      await refreshUser(me);
+    }
+  } finally {
+    hideLoading();
   }
 });
 
