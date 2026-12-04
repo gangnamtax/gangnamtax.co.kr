@@ -16,6 +16,16 @@
       }
     } catch (e) {}
 
+    // 내 기기 표시: 주소 끝에 ?me=1 을 붙여 한 번 열면 이 브라우저의 방문은 '내방문기록' 탭으로 따로 기록됨 (?me=0 이면 해제)
+    var me = false;
+    try {
+      var u = new window.URL(location.href), mp = u.searchParams.get('me');
+      if (mp === '1') { localStorage.setItem('gt_me', '1'); alert('이 기기(브라우저)의 방문은 이제 \'내방문기록\' 탭에 따로 기록됩니다.'); }
+      if (mp === '0') { localStorage.removeItem('gt_me'); alert('내 기기 표시를 해제했습니다.'); }
+      if (mp === '0' || mp === '1') { u.searchParams.delete('me'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+      me = localStorage.getItem('gt_me') === '1';
+    } catch (e) {}
+
     // 다른 사이트(검색, 블로그 등)에서 들어온 경우에만 그 사이트 주소를 남김
     // 검색 사이트가 검색어를 주소에 담아 넘겨준 경우에만 검색어도 남김 (구글 등 대부분은 사이트 주소만 넘겨줌)
     var ref = '', inside = false, kw = '';
@@ -54,7 +64,7 @@
     var page = location.pathname;
     try { page = decodeURIComponent(page); } catch (e) {}
 
-    var body = JSON.stringify({ action: 'visit', page: page, vid: vid, ref: ref, entry: entry, app: app, src: src.slice(0, 30), kw: kw.slice(0, 60) });
+    var body = JSON.stringify({ action: 'visit', page: page, vid: vid, ref: ref, entry: entry, app: app, src: src.slice(0, 30), kw: kw.slice(0, 60), me: me });
     if (navigator.sendBeacon) {
       navigator.sendBeacon(URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
     } else {
