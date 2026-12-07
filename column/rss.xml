@@ -7,6 +7,14 @@
     <description>강동구·천호역 김하원 세무사가 양도세·상속세·증여세·사업자 세금을 판례와 실제 상담 경험으로 풀어 쓴 세무사 칼럼입니다.</description>
     <language>ko</language>
     <item>
+      <title>서울 집 한 채에 지방 주택을 더 샀다면, 서울 집 팔 때 비과세 받을 수 있을까? 세컨드홈 특례(인구감소지역 과세특례) 요건 정리</title>
+      <link>https://gangnamtax.co.kr/column/224498215376.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224498215376.html</guid>
+      <description>1주택자가 인구감소지역 등에 주택 1채를 추가로 사도 1세대 1주택으로 보아 비과세하는 세컨드홈 특례(조특법 제71조의2)의 지역·가액·취득순서·취득시기 요건과, 적용이 안 될 때 검토할 다른 특례를 정리했습니다.</description>
+      <category>양도소득세</category>
+      <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>부모님 병원비, 누구 통장에서 내야 상속세가 줄까? 병원비·장례비·봉안시설 비용과 생전 상속세 준비</title>
       <link>https://gangnamtax.co.kr/column/224489656322.html</link>
       <guid isPermaLink="true">https://gangnamtax.co.kr/column/224489656322.html</guid>
@@ -117,6 +125,38 @@
       <description>부품 매입과 공정이 많은 제조업 법인은 기장을 옮기는 시점에 장부 전체를 다시 진단해야 합니다. 무선통신제조업 기장 이관 사례로 제조원가와 재고, 연구인력개발비 세액공제, 가지급금 점검 포인트를 정리했습니다.</description>
       <category>업종별세법</category>
       <pubDate>Sun, 18 Oct 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>상속·증여받은 토지 양도세, AI 계산만 믿어도 될까? 취득가액·자경 감면·비사업용 토지 세 가지 갈림길</title>
+      <link>https://gangnamtax.co.kr/column/224431721983.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224431721983.html</guid>
+      <description>상속·증여받은 토지는 취득가액 산정, 자경 감면 요건, 비사업용 토지 해당 여부에 따라 양도세가 수백만 원에서 수천만 원까지 달라집니다. 신고 전에 세무사와 함께 점검해야 할 세 가지를 정리했습니다.</description>
+      <category>양도소득세</category>
+      <pubDate>Wed, 14 Oct 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>주택임대사업자 장기보유특별공제 50%·70%, 전체 양도차익에 적용될까? 조특법 제97조의3 요건과 임대기간 안분 계산</title>
+      <link>https://gangnamtax.co.kr/column/224426132903.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224426132903.html</guid>
+      <description>주택임대사업자의 장기보유특별공제 50%(10년 이상 70%) 특례는 전체 양도차익이 아니라 임대등록 후 실제 임대한 기간의 양도차익에만 적용됩니다. 요건과 안분 계산식, 임대기간 기산일을 정리했습니다.</description>
+      <category>양도소득세</category>
+      <pubDate>Sun, 11 Oct 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>부채상환 해명자료 제출 안내를 받았다면? 자금조달계획서 차용금 사후관리와 실제 소명 준비 포인트 3가지</title>
+      <link>https://gangnamtax.co.kr/column/224418512632.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224418512632.html</guid>
+      <description>부동산 취득 때 자금조달계획서에 적은 차용금은 빌린 뒤에도 이자 지급과 원금 상환까지 사후 검증을 받습니다. 부채상환 해명자료를 실제로 제출하며 준비한 핵심 포인트와 통지서를 받았을 때의 대응법을 정리했습니다.</description>
+      <category>증여세</category>
+      <pubDate>Tue, 06 Oct 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>수입 도소매업 기장, 세금계산서만 맞추면 될까? 수입 부대비용·수입세금계산서·환율 회계처리 점검</title>
+      <link>https://gangnamtax.co.kr/column/224412601712.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224412601712.html</guid>
+      <description>해외에서 물건을 들여와 파는 수입 도소매업은 관세·운임 같은 부대비용, 수입세금계산서와 송금 증빙, 환율 변동까지 일반 유통업과 장부 처리가 다릅니다. 수입업 기장에서 꼭 점검할 세 가지를 정리했습니다.</description>
+      <category>도소매업</category>
+      <pubDate>Wed, 30 Sep 2026 23:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
