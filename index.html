@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>강동구 세무사 세무회계강남 | 천호역 세무사 김하원 · 양도세 계산기</title>
     <meta name="description" content="강동구 세무사, 강동 세무사, 천호역 세무사 세무회계강남 대표세무사 김하원. 양도소득세·상속세·증여세 신고, 법인·개인 기장, 세무조사 대응, 조세불복까지 고객 한 분 한 분 상황에 맞춘 세심한 세무서비스를 제공합니다.">
-    <meta name="keywords" content="강동구세무사, 강동구 세무사, 강동세무사, 강동 세무사, 천호역세무사, 천호역 세무사, 천호 세무사, 세무회계강남, 김하원 세무사, 양도소득세, 상속세, 증여세, 기장, 세무조사">
+    <meta name="keywords" content="강동구세무사, 강동구 세무사, 강동세무사, 강동 세무사, 천호역세무사, 천호역 세무사, 천호 세무사, 천호동 세무사, 강동구 세무사 추천, 강동구 재개발 세무사, 강동구 재건축 세무사, 세무회계강남, 김하원 세무사, 양도소득세, 상속세, 증여세, 기장, 세무조사">
     <link rel="canonical" href="https://gangnamtax.co.kr/">
 
     <!-- 사이트 아이콘 (브라우저 탭, 구글 검색 결과 왼쪽 아이콘) -->
@@ -42,15 +42,21 @@
         "url": "https://gangnamtax.co.kr/",
         "telephone": "+82-10-4454-2429",
         "description": "강동구 세무사 · 천호역 세무사 김하원. 양도·상속·증여, 법인/개인 기장, 세무조사 대응, 조세불복.",
-        "founder": { "@type": "Person", "name": "김하원", "jobTitle": "대표 세무사" },
+        "founder": { "@type": "Person", "name": "김하원", "jobTitle": "대표 세무사", "description": "강동구 천호역 세무사. 강남구청 재산세과 재개발·재건축 상담위원, 서울시 마을세무사, 한국세무사회 중소기업위원회 위원" },
         "employee": { "@type": "Person", "name": "김하원", "jobTitle": "대표 세무사" },
         "areaServed": ["서울특별시 강동구", "천호동", "천호역", "서울특별시 송파구", "서울특별시"],
         "address": { "@type": "PostalAddress", "streetAddress": "천호대로 1024 힐스테이트 천호역 젠트리스 B동 432호", "addressRegion": "서울특별시", "addressLocality": "강동구", "postalCode": "05378", "addressCountry": "KR" },
         "geo": { "@type": "GeoCoordinates", "latitude": 37.5375, "longitude": 127.1256 },
         "hasMap": "https://map.naver.com/p/search/%EC%84%B8%EB%AC%B4%ED%9A%8C%EA%B3%84%EA%B0%95%EB%82%A8",
-        "knowsAbout": ["양도소득세", "상속세", "증여세", "종합부동산세", "법인 기장", "개인사업자 기장", "부가가치세", "종합소득세", "법인세", "세무조사 대응", "조세불복"],
+        "knowsAbout": ["양도소득세", "상속세", "증여세", "재개발·재건축 세금", "조합원 입주권 양도소득세", "청산금 양도소득세", "손실보상 양도소득세", "종합부동산세", "법인 기장", "개인사업자 기장", "부가가치세", "종합소득세", "법인세", "세무조사 대응", "조세불복"],
         "image": ["https://gangnamtax.co.kr/images/og-main.jpg", "https://gangnamtax.co.kr/images/office-entrance.jpg", "https://gangnamtax.co.kr/images/%EA%B0%95%EB%8F%99%EA%B5%AC-%EC%84%B8%EB%AC%B4%EC%82%AC-%EA%B9%80%ED%95%98%EC%9B%90.jpg"],
         "logo": "https://gangnamtax.co.kr/images/icon-512.png",
+        "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "강동구 재개발·재건축 세금 상담", "url": "https://gangnamtax.co.kr/jaegaebal/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "양도소득세·상속세·증여세 신고와 절세 상담" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "법인·개인사업자 기장과 세무신고 대리" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "세무조사 대응·조세불복" } }
+        ],
         "openingHours": "Mo-Fr 09:00-18:00",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
@@ -190,6 +196,9 @@
 
         /* 세무사 소개 */
         .about { background: var(--bg); }
+        .about-summary { background: #fff; border-left: 4px solid var(--navy); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 20px 0 0; font-size: 16px; line-height: 1.8; word-break: keep-all; }
+        .about-summary b { color: var(--navy); }
+        .about-summary a b { text-decoration: underline; }
 
         /* 자주 묻는 질문 */
         .faq-list { display: grid; gap: 10px; }
@@ -366,6 +375,7 @@
             <a href="/" class="brand"><svg><use href="#clover"/></svg>세무회계강남</a>
             <div class="nav-links">
                 <a href="#about">세무사 소개</a>
+                <a href="/jaegaebal/" title="강동구 세무사 재개발·재건축 세금 상담">재개발·재건축</a>
                 <a href="#info">세법정보</a>
                 <a href="양도세계산기/main.html" class="highlight">양도세 계산기</a>
                 <a href="토지계산기/main.html">토지 양도세</a>
@@ -445,6 +455,7 @@
                     </ul>
                 </div>
             </div>
+            <p class="about-summary">김하원 세무사는 서울 강동구 천호역 6번 출구 앞(힐스테이트 천호역 젠트리스 B동 432호)에 있는 <b>세무회계강남</b>의 대표세무사입니다. 강남구청 재산세과 재개발·재건축 상담위원과 서울시 마을세무사로 활동하며, <b>양도소득세·상속세·증여세</b>와 <a href="/jaegaebal/"><b>재개발·재건축 세금</b></a>, <b>법인·개인사업자 기장</b>을 직접 상담합니다.</p>
         </div>
     </section>
 
