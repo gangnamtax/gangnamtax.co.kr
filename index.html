@@ -232,7 +232,7 @@
         .section { padding: 56px 0; }
         .section h2 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
         .section .sub { color: var(--muted); margin-bottom: 28px; }
-        .cat-row { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 12px; margin-bottom: 12px; }
+        .cat-row { display: grid; grid-template-columns: 90px repeat(6, 1fr); gap: 12px; margin-bottom: 12px; }
         .cat-label { background: var(--sky); color: var(--navy-dark); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
         .cat-row a { background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; text-align: center; padding: 14px 6px; border-radius: 4px; transition: background .15s; }
         .cat-row a:hover { background: #2e3470; }
@@ -375,10 +375,8 @@
             <a href="/" class="brand"><svg><use href="#clover"/></svg>세무회계강남</a>
             <div class="nav-links">
                 <a href="#about">세무사 소개</a>
-                <a href="/jaegaebal/" title="강동구 세무사 재개발·재건축 세금 상담">재개발·재건축</a>
                 <a href="#info">세법정보</a>
-                <a href="양도세계산기/main.html" class="highlight">양도세 계산기</a>
-                <a href="토지계산기/main.html">토지 양도세</a>
+                <a href="#calculators" class="highlight">세금 계산기</a>
                 <a href="기장료계산기/main.html">기장의무 판정</a>
                 <a href="https://blog.naver.com/gangnamcta" target="_blank" rel="noopener">블로그</a>
                 <a href="#location">오시는 길</a>
@@ -747,6 +745,14 @@
             });
         }
         addLinks('taxRow', TAX);
+        // 재개발·재건축: 블로그 검색이 아니라 홈페이지 안 페이지로 연결
+        (() => {
+            const a = document.createElement('a');
+            a.href = '/jaegaebal/';
+            a.title = '강동구 세무사 재개발·재건축 세금 상담';
+            a.textContent = '재개발·재건축';
+            document.getElementById('taxRow').appendChild(a);
+        })();
         addLinks('bizRow', BIZ);
 
         // 세무사 소개: 사진 · 위촉장 · 임명장이 4초마다 바뀜 (점을 누르면 해당 사진으로)
