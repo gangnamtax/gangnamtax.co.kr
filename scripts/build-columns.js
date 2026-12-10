@@ -137,6 +137,48 @@ function markdown(md) {
     return { html: html.join('\n'), toc };
 }
 
+// ---------- 검색 결과 설명(meta description): 본문 첫 문단을 120자 안팎으로 ----------
+// 원고에 summary: 칸이 있으면 그대로 쓰고, 없으면 본문 첫 문단(따옴표 질문만 있으면 다음 문단까지)에서
+// 문장 단위로 120자 안팎을 잘라 씀. 분류명·날짜·제목은 넣지 않음.
+const META_TARGET = 120, META_MIN = 90, META_MAX = 150;
+const plain = s => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+
+function introText(body) {
+    const paras = [];
+    for (const block of body.trim().split(/\n\s*\n/)) {
+        const b = block.trim();
+        if (/^(#|>|\||\s*([-*]|\d+\.)\s)/.test(b)) break; // 소제목·강조 상자·표·목록이 나오면 첫 문단 끝
+        paras.push(plain(b));
+        if (paras.join(' ').length >= META_MIN) break;
+    }
+    return paras.join(' ');
+}
+
+function autoSummary(body) {
+    const text = introText(body);
+    if (text.length <= META_MAX) return text;
+    const sentences = text.split(/(?<=[.?!]["'’”]?)\s+/); // 띄어쓰기 앞에서만 나눔 (3.75억 같은 숫자는 그대로)
+    let out = '';
+    for (const s of sentences) {
+        const next = out ? `${out} ${s.trim()}` : s.trim();
+        if (out.length >= META_MIN && next.length > META_MAX) break;
+        out = next;
+        if (out.length >= META_TARGET - 10) break;
+    }
+    // 문장이 길어 150자를 넘으면 120자 근처 띄어쓰기에서 자름
+    if (out.length > META_MAX) out = out.slice(0, META_TARGET + 5).replace(/[\s,·]+\S*$/, '') + '…';
+    return out;
+}
+
+function metaDescription(src) {
+    const d = plain(src.meta.summary || autoSummary(src.body));
+    const t = src.meta.title;
+    if (t && d.includes(t)) console.warn(`${src.file}: 설명에 제목이 그대로 들어 있습니다 → summary: 칸을 고쳐 주세요`);
+    if (/\d{4}[.-]\d{1,2}[.-]\d{1,2}/.test(d)) console.warn(`${src.file}: 설명에 날짜가 들어 있습니다 → summary: 칸을 고쳐 주세요`);
+    if (d.length < 60 || d.length > 160) console.warn(`${src.file}: 설명이 ${d.length}자입니다 (120자 안팎 권장)`);
+    return d;
+}
+
 // 칼럼 글 대표 사진: 네이버 검색 썸네일이 얼굴 중심으로 나오도록 정사각형 사진 사용
 const THUMB = '/images/강동구-세무사-김하원-썸네일.jpg';
 const THUMB_ALT = '강동구 세무사 김하원 — 천호역 세무회계강남 대표세무사';
@@ -198,11 +240,12 @@ const jsonLd = obj => `<script type="application/ld+json">\n${JSON.stringify(obj
 function articlePage(col, src, all) {
     const url = `${SITE}/column/${col.id}.html`;
     const { html, toc } = markdown(src.body);
+    const metaDesc = metaDescription(src);
     const related = all.filter(c => c.id !== col.id).slice(0, 4);
     const ld = [
         {
             '@context': 'https://schema.org', '@type': 'Article',
-            headline: col.title, description: col.description,
+            headline: col.title, description: metaDesc,
             datePublished: isoDate(col.date), dateModified: isoDate(col.updated || col.date),
             author: AUTHOR, publisher: PUBLISHER,
             image: { '@type': 'ImageObject', url: `${SITE}${encodeURI(THUMB)}`, width: 800, height: 800, caption: THUMB_ALT }, mainEntityOfPage: url, inLanguage: 'ko',
@@ -221,13 +264,13 @@ function articlePage(col, src, all) {
 <html lang="ko">
 <head>${HEAD_COMMON}${OG_THUMB}
     <title>${esc(col.title)} | 세무회계강남 김하원 세무사</title>
-    <meta name="description" content="${esc(col.description)}">
+    <meta name="description" content="${esc(metaDesc)}">
     ${col.keywords ? `<meta name="keywords" content="${esc(col.keywords)}">` : ''}
     <meta name="author" content="김하원 세무사">
     <link rel="canonical" href="${url}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="${esc(col.title)}">
-    <meta property="og:description" content="${esc(col.description)}">
+    <meta property="og:description" content="${esc(metaDesc)}">
     <meta property="og:url" content="${url}">
     <meta property="article:published_time" content="${isoDate(col.date)}">
     <meta property="article:section" content="${esc(col.cat)}">
