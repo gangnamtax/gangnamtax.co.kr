@@ -85,8 +85,13 @@
     <!-- columns:start (scripts/build-columns.js가 자동으로 채움) -->
     <url>
         <loc>https://gangnamtax.co.kr/column/</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224501258801.html</loc>
+        <lastmod>2026-12-10</lastmod>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://gangnamtax.co.kr/column/224498215376.html</loc>
@@ -181,6 +186,26 @@
     <url>
         <loc>https://gangnamtax.co.kr/column/224412601712.html</loc>
         <lastmod>2026-10-01</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224409286342.html</loc>
+        <lastmod>2026-09-28</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224408338670.html</loc>
+        <lastmod>2026-09-23</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224404995491.html</loc>
+        <lastmod>2026-09-21</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224399658785.html</loc>
+        <lastmod>2026-09-17</lastmod>
         <priority>0.7</priority>
     </url>
     <!-- columns:end -->

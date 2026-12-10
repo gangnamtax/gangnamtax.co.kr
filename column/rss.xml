@@ -7,6 +7,14 @@
     <description>강동구·천호역 김하원 세무사가 양도세·상속세·증여세·사업자 세금을 판례와 실제 상담 경험으로 풀어 쓴 세무사 칼럼입니다.</description>
     <language>ko</language>
     <item>
+      <title>형제에게 상가 지분을 넘기면 세금은 얼마일까? 상가 증여세·취득세, 감정평가와 기준시가·부담부증여 비교</title>
+      <link>https://gangnamtax.co.kr/column/224501258801.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224501258801.html</guid>
+      <description>상가를 가족에게 증여할 때 증여재산가액을 시가와 기준시가 중 무엇으로 정하는지, 감정평가와 기준시가, 순수증여와 부담부증여에 따라 증여세·취득세·양도세 합계가 어떻게 달라지는지 실제 숫자로 비교했습니다.</description>
+      <category>증여세</category>
+      <pubDate>Wed, 09 Dec 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>서울 집 한 채에 지방 주택을 더 샀다면, 서울 집 팔 때 비과세 받을 수 있을까? 세컨드홈 특례(인구감소지역 과세특례) 요건 정리</title>
       <link>https://gangnamtax.co.kr/column/224498215376.html</link>
       <guid isPermaLink="true">https://gangnamtax.co.kr/column/224498215376.html</guid>
@@ -157,6 +165,38 @@
       <description>해외에서 물건을 들여와 파는 수입 도소매업은 관세·운임 같은 부대비용, 수입세금계산서와 송금 증빙, 환율 변동까지 일반 유통업과 장부 처리가 다릅니다. 수입업 기장에서 꼭 점검할 세 가지를 정리했습니다.</description>
       <category>도소매업</category>
       <pubDate>Wed, 30 Sep 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>건설업 기장은 세금 신고로 끝나지 않는다: 실질자본금 미달로 영업정지를 피하려면 장부에서 무엇을 관리해야 할까</title>
+      <link>https://gangnamtax.co.kr/column/224409286342.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224409286342.html</guid>
+      <description>건설업 기장은 절세와 함께 건설업 등록기준, 특히 실질자본금을 장부로 증명하는 일입니다. 가지급금·부실자산, 현장별 원가와 진행률, 일용직 노무비 관리가 왜 중요한지와 실태조사에서 보는 항목을 정리했습니다.</description>
+      <category>건설업</category>
+      <pubDate>Sun, 27 Sep 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>제조업 장부는 원가명세서가 핵심: 재고자산 평가와 R&amp;D·투자·고용 세액공제를 놓치지 않으려면</title>
+      <link>https://gangnamtax.co.kr/column/224408338670.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224408338670.html</guid>
+      <description>제조업 기장은 제조원가명세서와 기말 재고자산 평가, 설비 감가상각, 연구인력개발비·통합투자·고용 세액공제가 맞물려 있습니다. 일반 기장 방식으로 처리할 때 생기는 문제와 연중 관리 방법을 정리했습니다.</description>
+      <category>제조업</category>
+      <pubDate>Tue, 22 Sep 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>집을 산 뒤 구청에서 자금조달 소명 통지서가 왔다면: 선정되는 이유, 계획서와 실제가 다를 때, 내야 할 서류</title>
+      <link>https://gangnamtax.co.kr/column/224404995491.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224404995491.html</guid>
+      <description>주택 취득 뒤 구청이나 세무서에서 부동산 거래신고 자금조달 소명자료 제출 안내를 받았을 때, 소명 대상이 되는 대표적 사례와 계획서 정정 소명 방법, 함께 내야 할 증빙서류를 정리했습니다.</description>
+      <category>증여세</category>
+      <pubDate>Sun, 20 Sep 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>노란우산공제, 개인사업자에게 정말 이득일까? 소득공제 한도와 절세액, 복리이자, 공제금 받는 사유와 가입 절차</title>
+      <link>https://gangnamtax.co.kr/column/224399658785.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224399658785.html</guid>
+      <description>소상공인·자영업자·프리랜서가 가입하는 노란우산공제의 소득공제(최대 600만 원)와 절세 효과, 연복리 이자, 압류 금지 보호, 공제금 지급 사유와 분할 수령, 가입 절차를 정리했습니다.</description>
+      <category>소득세</category>
+      <pubDate>Wed, 16 Sep 2026 23:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
