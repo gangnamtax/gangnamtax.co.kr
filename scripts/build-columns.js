@@ -181,6 +181,7 @@ function metaDescription(src) {
 
 // 칼럼 글 대표 사진: 네이버 검색 썸네일이 얼굴 중심으로 나오도록 정사각형 사진 사용
 const THUMB = '/images/강동구-세무사-김하원-썸네일.jpg';
+const THUMB_VER = '?v=2'; // 사진을 바꾸면 숫자를 올려 브라우저·검색엔진이 새 사진을 받게 함 (v=2: 원본에서 다시 만든 선명한 사진)
 const THUMB_ALT = '강동구 세무사 김하원 — 천호역 세무회계강남 대표세무사';
 const OG_MAIN = `
     <meta property="og:image" content="${SITE}/images/og-main.jpg">
@@ -188,7 +189,7 @@ const OG_MAIN = `
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">`;
 const OG_THUMB = `
-    <meta property="og:image" content="${SITE}${encodeURI(THUMB)}">
+    <meta property="og:image" content="${SITE}${encodeURI(THUMB)}${THUMB_VER}">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="${THUMB_ALT}">
@@ -248,7 +249,7 @@ function articlePage(col, src, all) {
             headline: col.title, description: metaDesc,
             datePublished: isoDate(col.date), dateModified: isoDate(col.updated || col.date),
             author: AUTHOR, publisher: PUBLISHER,
-            image: { '@type': 'ImageObject', url: `${SITE}${encodeURI(THUMB)}`, width: 800, height: 800, caption: THUMB_ALT }, mainEntityOfPage: url, inLanguage: 'ko',
+            image: { '@type': 'ImageObject', url: `${SITE}${encodeURI(THUMB)}${THUMB_VER}`, width: 800, height: 800, caption: THUMB_ALT }, mainEntityOfPage: url, inLanguage: 'ko',
             articleSection: col.cat, ...(col.keywords ? { keywords: col.keywords } : {})
         },
         {
@@ -286,7 +287,7 @@ ${NAV}
                 <div class="col-meta"><span class="col-cat">${esc(col.cat)}</span><time datetime="${isoDate(col.date)}">${esc(col.date)}</time></div>
                 <h1>${esc(col.title)}</h1>
                 <p class="lead">${esc(col.description)}</p>
-                <div class="byline"><img src="${THUMB}" alt="${THUMB_ALT}" width="44" height="44"><div><strong>김하원 세무사</strong><span>세무회계강남 대표세무사</span></div></div>
+                <div class="byline"><img src="${THUMB}${THUMB_VER}" alt="${THUMB_ALT}" width="44" height="44"><div><strong>김하원 세무사</strong><span>세무회계강남 대표세무사</span></div></div>
             </header>
             ${toc.length >= 3 ? `<nav class="toc" aria-label="목차"><strong>목차</strong><ol>${toc.map(t => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ol></nav>` : ''}
             <div class="article-body">
