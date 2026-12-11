@@ -3,6 +3,7 @@
 # column/글번호.html로 만들고 칼럼 목록 · sitemap.xml · rss.xml · 홈 화면(index.html) '세무사 칼럼'을 갱신
 # GitHub 정기 실행은 몇 시간씩 늦거나 빠지는 일이 많아서, 아침 8~11시에 매시간 + 3시간마다 실행하고
 # 오전 8시가 지난 뒤 처음 도는 실행이 새 칼럼을 올림 (오전 8시 전 실행은 대기)
+# 칼럼마다 검색 결과용 썸네일(images/column/글번호.jpg)도 만듦 (러너에 설치된 google-chrome 사용)
 # 바뀐 파일이 있으면 커밋 → GitHub Pages가 다시 배포
 # GitHub 저장소 > Actions 탭 > '세무사 칼럼 게시' > Run workflow 로 바로 실행할 수도 있음
 name: 세무사 칼럼 게시
@@ -17,6 +18,7 @@ on:
     paths:
       - column-src/**
       - scripts/build-columns.js
+      - scripts/column-thumbs.js
 
 permissions:
   contents: write
@@ -36,7 +38,7 @@ jobs:
       - run: node scripts/build-columns.js
       - name: 바뀐 내용 커밋
         run: |
-          git add column sitemap.xml index.html
+          git add column sitemap.xml index.html images/column
           if git diff --cached --quiet; then
             echo "새 칼럼 없음"
             exit 0

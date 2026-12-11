@@ -11,6 +11,7 @@
 // 3) 한 번 올라간 칼럼은 column/columns.json 에 기록되어 계속 유지됩니다.
 const fs = require('fs');
 const path = require('path');
+const { makeThumbs } = require('./column-thumbs');
 
 const SITE = 'https://gangnamtax.co.kr';
 const BLOG_ID = 'gangnamcta';
@@ -188,13 +189,20 @@ const OG_MAIN = `
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">`;
-const OG_THUMB = `
-    <meta property="og:image" content="${SITE}${encodeURI(THUMB)}${THUMB_VER}">
+// 칼럼마다 만든 썸네일(scripts/column-thumbs.js, images/column/글번호.jpg)이 있으면 그것을, 없으면 얼굴 사진을 대표 이미지로.
+// 썸네일은 검색 결과·공유 미리보기에만 쓰이고 칼럼 화면에는 나오지 않음.
+let THUMBS = {};
+const thumbOf = col => THUMBS[col.id]
+    ? { url: `${SITE}/images/column/${col.id}.jpg?v=${THUMBS[col.id]}`, alt: `${col.title} — 김하원 세무사 칼럼` }
+    : { url: `${SITE}${encodeURI(THUMB)}${THUMB_VER}`, alt: THUMB_ALT };
+const ogThumb = t => `
+    <meta property="og:image" content="${t.url}">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="800">
-    <meta property="og:image:alt" content="${THUMB_ALT}">
+    <meta property="og:image:alt" content="${esc(t.alt)}">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:image:alt" content="${THUMB_ALT}">`;
+    <meta name="twitter:image:alt" content="${esc(t.alt)}">
+    <meta name="robots" content="max-image-preview:large">`;
 
 // ---------- 페이지 틀 ----------
 const HEAD_COMMON = `
@@ -243,13 +251,14 @@ function articlePage(col, src, all) {
     const { html, toc } = markdown(src.body);
     const metaDesc = metaDescription(src);
     const related = all.filter(c => c.id !== col.id).slice(0, 4);
+    const thumb = thumbOf(col);
     const ld = [
         {
             '@context': 'https://schema.org', '@type': 'Article',
             headline: col.title, description: metaDesc,
             datePublished: isoDate(col.date), dateModified: isoDate(col.updated || col.date),
             author: AUTHOR, publisher: PUBLISHER,
-            image: { '@type': 'ImageObject', url: `${SITE}${encodeURI(THUMB)}${THUMB_VER}`, width: 800, height: 800, caption: THUMB_ALT }, mainEntityOfPage: url, inLanguage: 'ko',
+            image: { '@type': 'ImageObject', url: thumb.url, width: 800, height: 800, caption: thumb.alt }, mainEntityOfPage: url, inLanguage: 'ko',
             articleSection: col.cat, ...(col.keywords ? { keywords: col.keywords } : {})
         },
         {
@@ -263,7 +272,7 @@ function articlePage(col, src, all) {
     ];
     return `<!DOCTYPE html>
 <html lang="ko">
-<head>${HEAD_COMMON}${OG_THUMB}
+<head>${HEAD_COMMON}${ogThumb(thumb)}
     <title>${esc(col.title)} | 세무회계강남 김하원 세무사</title>
     <meta name="description" content="${esc(metaDesc)}">
     ${col.keywords ? `<meta name="keywords" content="${esc(col.keywords)}">` : ''}
@@ -472,6 +481,7 @@ async function main() {
     }
 
     list.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    THUMBS = await makeThumbs(list, sources);
     let changed = 0;
     for (const col of list) changed += writeIfChanged(path.join(OUT, `${col.id}.html`), articlePage(col, sources.find(s => s.file === col.src), list));
     changed += writeIfChanged(path.join(OUT, 'index.html'), indexPage(list));
