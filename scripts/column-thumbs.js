@@ -3,8 +3,9 @@
 // build-columns.js가 칼럼 페이지를 만들기 전에 부름. 짧은 제목은 원고의 thumb: 칸(줄바꿈은 ' / '),
 // 없으면 칼럼 제목의 물음표(없으면 쉼표·콜론) 앞부분을 씀.
 // 크롬(헤드리스)으로 그림: 내 PC는 설치된 Chrome, GitHub Actions(ubuntu)는 google-chrome. 경로는 CHROME_PATH로 바꿀 수 있음.
-// 색은 파랑(남색 + 하늘색 분류)과 초록(짙은 초록 + 크림 분류) 두 가지를 오래된 칼럼부터 번갈아 씀.
-// 원고에 color: 파랑 / color: 초록 을 적으면 그 색으로 고정.
+// 색은 세목별: 재산 세금(양도·상속·증여·종부·재개발 등)은 파랑(남색 + 하늘색 분류),
+// 사업자 세금(기장·업종별·임대업·소득세 등)과 그 밖의 분류는 초록(짙은 초록 + 크림 분류).
+// 원고에 color: 파랑 / color: 초록 을 적으면 그 색이 우선.
 // 내용이 같으면 다시 그리지 않음(images/column/thumbs.json에 기록).
 const fs = require('fs');
 const os = require('os');
@@ -18,12 +19,17 @@ const DIR = path.join(ROOT, 'images', 'column');
 const RECORD = path.join(DIR, 'thumbs.json');
 const PHOTO = path.join(ROOT, 'images', '강동구-세무사-김하원-썸네일.jpg');
 const SIZE = 800;
-const DESIGN = 'v1'; // 디자인을 바꾸면 이름을 바꿔 전부 다시 그림
+const DESIGN = 'v2'; // 디자인을 바꾸면 이름을 바꿔 전부 다시 그림
 const THEMES = {
     navy: { bg: '31,35,82', chipBg: '#8fb4e8', chipFg: '#1f2352' },   // 파랑: 홈페이지 기본색
     green: { bg: '11,94,60', chipBg: '#f4ead3', chipFg: '#0b5e3c' }  // 초록: 칼럼 강조색 + 크림
 };
-const themeOf = (meta, index) => /초록|green/i.test(meta.color || '') ? 'green' : /파랑|파란|navy|blue/i.test(meta.color || '') ? 'navy' : (index % 2 ? 'green' : 'navy');
+// 파랑으로 그릴 세목 (분류 이름에 이 말이 들어가면 파랑)
+const NAVY_CATS = ['양도', '상속', '증여', '종합부동산', '종부', '재산세', '취득세', '재개발', '재건축'];
+const NAVY_EXACT = ['세법']; // '업종별세법'은 초록이라 정확히 같을 때만
+const themeOf = (meta, cat) => /초록|green/i.test(meta.color || '') ? 'green'
+    : /파랑|파란|navy|blue/i.test(meta.color || '') ? 'navy'
+    : NAVY_EXACT.includes(String(cat).trim()) || NAVY_CATS.some(k => String(cat).includes(k)) ? 'navy' : 'green';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -123,13 +129,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function makeThumbs(list, sources) {
     const record = fs.existsSync(RECORD) ? JSON.parse(fs.readFileSync(RECORD, 'utf8')) : {};
     const jobs = [];
-    // 오래된 칼럼부터 번호를 매겨 색을 번갈아 씀 (새 칼럼이 생겨도 기존 칼럼 색은 그대로)
-    const order = [...list].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     for (const col of list) {
         const src = sources.find(s => s.file === col.src);
         const meta = src ? src.meta : {};
         const lines = headline(meta, col.title);
-        const theme = themeOf(meta, order.indexOf(col));
+        const theme = themeOf(meta, col.cat);
         const key = crypto.createHash('sha1').update(JSON.stringify([DESIGN, theme, col.cat, lines])).digest('hex').slice(0, 8);
         const file = path.join(DIR, `${col.id}.jpg`);
         if (record[col.id] !== key || !fs.existsSync(file)) jobs.push({ col, lines, theme, key, file });
