@@ -325,7 +325,7 @@ const listItem = c => `<li><a href="/column/${c.id}.html"><div class="col-meta">
 
 function indexPage(all) {
     const url = `${SITE}/column/`;
-    const desc = '강동구·천호역 김하원 세무사가 양도세·상속세·증여세·사업자 세금을 판례와 실제 상담 경험으로 풀어 쓴 세무사 칼럼입니다.';
+    const desc = '김하원 세무사가 실제 상담 사례로 풀어 쓴 세금 이야기를 만나 보세요.';
     const ld = {
         '@context': 'https://schema.org', '@type': 'CollectionPage', name: '세무사 칼럼', description: desc, url, inLanguage: 'ko', publisher: PUBLISHER,
         mainEntity: { '@type': 'ItemList', itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/column/${c.id}.html`, name: c.title })) }
