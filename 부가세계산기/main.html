@@ -23,76 +23,16 @@
     .back-home { display: inline-block; font-size: 13px; color: #64748b; text-decoration: none; margin-bottom: 10px; }
     .back-home:hover { color: #8a6d3b; }
 
-    .layout { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 20px; align-items: start; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15,23,42,.06); padding: 24px; }
-    .form-card { padding: 18px 20px; }
-    .result-card { position: sticky; top: 20px; }
-
-    .section-title { font-size: 14px; font-weight: 700; color: #5b4a2e; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #eadfc9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .section-title:first-child { margin-top: 0; }
-    .section-title small { font-size: 11px; font-weight: normal; color: #94a3b8; }
     label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 3px; }
     .hint { font-size: 11px; color: #94a3b8; font-weight: normal; }
     input, select { width: 100%; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; outline: none; background: #fff; font-family: inherit; color: inherit; height: 32px; }
     input:focus, select:focus { border-color: #b08d57; box-shadow: 0 0 0 2px rgba(176,141,87,.15); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
     .form-group { margin-bottom: 8px; }
-
-    .guide { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; color: #475569; line-height: 1.7; }
-    .drop { display: block; border: 2px dashed #d6c4a1; background: #faf7f1; border-radius: 10px; padding: 18px; text-align: center; cursor: pointer; margin: 0; font-weight: 500; }
-    .drop.over { background: #f3ead9; }
-    .drop b { color: #5b4a2e; font-size: 14px; }
-    .drop span { display: block; font-size: 11.5px; color: #94a3b8; margin-top: 4px; }
-    .pdf-msg { font-size: 12.5px; margin-top: 8px; line-height: 1.5; }
-    .pdf-msg.ok { color: #15803d; } .pdf-msg.err { color: #b91c1c; }
-    .privacy { font-size: 11px; color: #94a3b8; margin-top: 6px; }
-
-    table.f { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    table.f td { padding: 3px 0; vertical-align: middle; }
-    table.f td.l { color: #334155; padding-right: 6px; }
-    table.f td.n { width: 130px; padding-left: 6px; }
-    table.f input { text-align: right; height: 30px; }
-    table.f input.filled { background: #f2f8f4; border-color: #b9dcc7; }
-    .check-line { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; font-weight: 500; color: #334155; cursor: pointer; margin: 6px 0 0; }
-    .check-line input { width: auto; height: auto; margin-top: 3px; }
 
     .btn { border: none; padding: 11px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .btn-main { background: #8a6d3b; color: #fff; }
     .btn-main:hover { background: #74592e; }
     .btn-outline { background: #fff; color: #8a6d3b; border: 1px solid #8a6d3b; }
-    .btn-calc { width: 100%; margin-top: 16px; padding: 14px; font-size: 16px; }
-
-    .result-empty { text-align: center; color: #94a3b8; font-size: 14px; padding: 60px 10px; }
-    .big { text-align: center; padding: 20px; border-radius: 10px; background: #faf7f1; border: 1px solid #eadfc9; }
-    .big .lbl { color: #8a6d3b; font-size: 14px; font-weight: 600; }
-    .big .amt { font-size: 32px; font-weight: 900; color: #1e293b; margin-top: 2px; letter-spacing: -0.5px; }
-    .big .sub { font-size: 12px; color: #64748b; margin-top: 4px; }
-    table.r { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
-    table.r td { padding: 8px 6px; border-bottom: 1px solid #f1f5f9; }
-    table.r td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    table.r td .hint { display: block; }
-    table.r tr.t td { font-weight: 700; background: #faf7f1; }
-    table.r tr.m td:last-child { color: #b91c1c; }
-    .notice { font-size: 11.5px; color: #64748b; line-height: 1.65; margin: 14px 0 0; padding: 10px 12px; background: #f8fafc; border-radius: 8px; }
-    .notice ul { margin: 4px 0 0; padding-left: 16px; }
-    .btn-filing { width: 100%; margin-top: 14px; padding: 13px; font-size: 15px; }
-    .filing-sub { text-align: center; font-size: 12px; color: #64748b; margin-top: 6px; }
-    .fmodal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 150; align-items: center; justify-content: center; padding: 16px; }
-    .fmodal.open { display: flex; }
-    .fbox { position: relative; background: #fff; width: 420px; max-width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 12px; border-top: 3px solid #b08d57; padding: 28px 26px 24px; box-shadow: 0 16px 40px rgba(15,23,42,.2); }
-    .fbox h3 { margin: 0 0 8px; font-size: 18px; color: #1e293b; }
-    .fdesc { font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 18px; }
-    .fclose { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; }
-    .fsum { background: #faf7f1; border: 1px solid #eadfc9; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #5b4a2e; margin: 0 0 16px; line-height: 1.6; }
-    .fbox input { height: 40px; }
-    .fbox textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical; outline: none; }
-    .fbox textarea:focus { border-color: #8a6d3b; box-shadow: 0 0 0 3px rgba(138,109,59,.12); }
-    .fbox .form-group { margin-bottom: 12px; }
-    .freq { border: 1px solid #eadfc9; border-radius: 8px; padding: 12px 12px 14px; margin: 4px 0 14px; }
-    .freq-title { font-size: 13px; font-weight: 700; color: #5b4a2e; margin-bottom: 8px; }
-    .fbox #filingSales { text-align: right; }
-    .hidden { display: none !important; }
-    .notice a { color: #8a6d3b; font-weight: 700; }
 
     /* ---------- 로그인 잠금 (다른 계산기와 동일) ---------- */
     .auth-buttons { display: flex; align-items: center; gap: 8px; }
@@ -118,18 +58,16 @@
 
     @media (max-width: 900px) {
       body { padding: 20px 12px; }
-      .layout { grid-template-columns: 1fr; }
-      .result-card { position: static; }
       .header { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
-      table.f td.n { width: 105px; }
     }
       .modal-tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 20px; }
     .tab-btn { flex: 1; padding: 10px; background: none; border: none; font-size: 16px; font-weight: bold; cursor: pointer; color: #888; font-family: inherit; }
     .tab-btn.active { color: #8a6d3b; border-bottom: 2px solid #8a6d3b; margin-bottom: -2px; }
   </style>
+  <style data-ui-css="0"></style>
 <script src="/visit.js?v=2" defer></script>
 </head>
-<body>
+<body data-ui-page="vat">
   <div class="wrapper">
     <a href="/" class="back-home">← 세무회계강남 홈</a>
     <div class="header">
@@ -167,101 +105,7 @@
         <div id="lockPay" style="display:none"></div>
       </div>
     </div>
-    <div class="layout">
-      <!-- ================= 입력 ================= -->
-      <form class="card form-card" id="form" autocomplete="off" onsubmit="return false">
-        <div class="section-title">① 홈택스 신고자료 PDF 올리기</div>
-        <ol class="guide">
-          <li>홈택스 <b>부가가치세 신고자료 통합조회</b>에서 과세기간을 고르고 <b>조회하기</b></li>
-          <li><b>Ctrl + P</b> → 대상을 <b>‘PDF로 저장’</b>으로 바꿔 저장</li>
-          <li>저장한 PDF를 아래 칸에 끌어다 놓기</li>
-        </ol>
-        <label class="drop" id="drop">
-          <input type="file" id="pdfFile" accept="application/pdf" hidden>
-          <b>📄 PDF를 끌어다 놓거나 눌러서 선택</b>
-          <span>PDF가 없으면 아래 칸에 금액을 직접 적어도 됩니다.</span>
-        </label>
-        <div class="pdf-msg" id="pdfMsg"></div>
-
-        <div class="section-title">② 사업자 <small>PDF를 올리면 자동으로 맞춰집니다</small></div>
-        <div class="grid-2">
-          <div class="form-group"><label>사업자 유형</label>
-            <select id="taxType"><option value="general">일반과세자</option><option value="simple">간이과세자</option></select></div>
-          <div class="form-group"><label>개인 / 법인</label>
-            <select id="entity"><option value="individual">개인사업자</option><option value="corp">법인사업자</option></select></div>
-          <div class="form-group"><label>신고구분</label>
-            <select id="reportKind"><option value="final">확정신고</option><option value="prelim">예정신고</option></select></div>
-          <div class="form-group"><label>과세기간</label><input id="period" placeholder="20260701-20261231"></div>
-          <div class="form-group" id="rateBox" style="display:none;grid-column:1 / -1"><label>업종별 부가가치율 <span class="hint">(간이과세자)</span></label>
-            <select id="simpleRate">
-              <option value="15">15% · 소매업, 음식점업, 재생용 재료수집·판매업</option>
-              <option value="20">20% · 제조업, 농·임·어업, 소화물 전문 운송업</option>
-              <option value="25">25% · 숙박업</option>
-              <option value="30">30% · 건설업, 운수·창고업, 정보통신업, 그 밖의 서비스업</option>
-              <option value="40">40% · 금융·보험, 전문·과학·기술서비스, 부동산임대 등</option>
-            </select></div>
-        </div>
-
-        <div class="section-title">③ 매출 <small>판 금액</small></div>
-        <table class="f">
-          <tr><td class="l">전자세금계산서</td><td class="n"><input data-k="s_etax_amt" placeholder="공급가액"></td><td class="n"><input data-k="s_etax_tax" placeholder="세액"></td></tr>
-          <tr><td class="l">신용카드 <span class="hint">부가세 포함</span></td><td class="n"><input data-k="s_card"></td><td></td></tr>
-          <tr><td class="l">현금영수증</td><td class="n"><input data-k="s_cash_amt" placeholder="공급가액"></td><td class="n"><input data-k="s_cash_tax" placeholder="세액"></td></tr>
-          <tr><td class="l">판매(결제)대행 <span class="hint">부가세 포함</span></td><td class="n"><input data-k="s_agency"></td><td></td></tr>
-          <tr><td class="l">그 밖의 현금매출 <span class="hint">부가세 포함 · 직접 입력</span></td><td class="n"><input data-k="s_other"></td><td></td></tr>
-          <tr><td class="l">전자계산서 <span class="hint">면세 · 계산 제외</span></td><td class="n"><input data-k="s_einv"></td><td></td></tr>
-        </table>
-
-        <div class="section-title">④ 매입 <small>산 금액</small></div>
-        <table class="f">
-          <tr><td class="l">전자세금계산서</td><td class="n"><input data-k="p_etax_amt" placeholder="공급가액"></td><td class="n"><input data-k="p_etax_tax" placeholder="세액"></td></tr>
-          <tr><td class="l">사업용 신용카드</td><td class="n"><input data-k="p_card_amt" placeholder="공급가액"></td><td class="n"><input data-k="p_card_tax" placeholder="세액"></td></tr>
-          <tr><td class="l">현금영수증</td><td class="n"><input data-k="p_cash_amt" placeholder="공급가액"></td><td class="n"><input data-k="p_cash_tax" placeholder="세액"></td></tr>
-          <tr><td class="l">화물운전자 복지카드</td><td class="n"><input data-k="p_cargo_amt" placeholder="공급가액"></td><td class="n"><input data-k="p_cargo_tax" placeholder="세액"></td></tr>
-          <tr><td class="l">전자계산서 <span class="hint">면세 · 공제 안 됨</span></td><td class="n"><input data-k="p_einv"></td><td></td></tr>
-        </table>
-
-        <div class="section-title">⑤ 이미 낸 세금 · 공제</div>
-        <table class="f">
-          <tr><td class="l">예정고지세액 <span class="hint">일반</span></td><td class="n"><input data-k="d_prenotice"></td></tr>
-          <tr><td class="l">예정신고 미환급세액 <span class="hint">일반</span></td><td class="n"><input data-k="d_prerefund"></td></tr>
-          <tr><td class="l">예정부과세액 <span class="hint">간이</span></td><td class="n"><input data-k="d_simple_assess"></td></tr>
-          <tr><td class="l">예정신고세액 <span class="hint">간이</span></td><td class="n"><input data-k="d_simple_report"></td></tr>
-          <tr><td class="l">매입자납부특례 기납부세액</td><td class="n"><input data-k="d_buyerpay"></td></tr>
-          <tr><td class="l">신용카드사 대리납부 세액</td><td class="n"><input data-k="d_cardagent"></td></tr>
-          <tr><td class="l">카드매출 발행세액공제 <span class="hint">올해 이미 받은 금액</span></td><td class="n"><input data-k="u_cardcredit"></td></tr>
-          <tr><td class="l">전자세금계산서 발급세액공제 <span class="hint">올해 이미 받은 금액</span></td><td class="n"><input data-k="u_etaxcredit"></td></tr>
-          <tr><td class="l">전자세금계산서 발급 건수 <span class="hint">선택 · 직접 입력</span></td><td class="n"><input data-k="etax_count" placeholder="건"></td></tr>
-        </table>
-        <label class="check-line"><input type="checkbox" id="cardEligible" checked>
-          <span>직전 연도 매출(공급가액)이 10억원 이하 <span class="hint">카드·현금영수증 매출 세액공제 대상</span></span></label>
-        <label class="check-line"><input type="checkbox" id="etaxEligible" checked>
-          <span>직전 연도 매출(과세+면세)이 3억원 미만 <span class="hint">전자세금계산서 발급 세액공제 대상</span></span></label>
-
-        <button type="button" class="btn btn-main btn-calc" id="calcBtn">예상세액 확인하기</button>
-      </form>
-
-      <!-- ================= 결과 ================= -->
-      <div class="card result-card">
-        <div class="section-title">예상 결과</div>
-        <div id="resultEmpty" class="result-empty">PDF를 올리거나 금액을 적은 뒤<br><b>예상세액 확인하기</b>를 눌러 주세요.</div>
-        <div id="resultBox" style="display:none">
-          <div class="big"><div class="lbl" id="bigLbl"></div><div class="amt" id="bigAmt"></div><div class="sub" id="bigSub"></div></div>
-          <table class="r" id="resTable"></table>
-          <button type="button" class="btn btn-main btn-filing" onclick="openFiling()">부가세 신고 의뢰하기</button>
-          <div class="filing-sub">계산 내용을 확인 후 연락드립니다.</div>
-        </div>
-        <div class="notice">
-          <b>꼭 확인하세요</b>
-          <ul>
-            <li>홈택스에 모인 자료만으로 계산한 <b>예상치</b>이며, 실제 신고 세액과 다를 수 있습니다.</li>
-            <li>접대비·비영업용 승용차 관련 매입 등 <b>공제 안 되는 매입</b>이 섞여 있으면 세액이 늘어납니다.</li>
-            <li>세금계산서를 발급한 카드결제 같은 <b>중복 매출</b>, 홈택스에 없는 현금매출, 가산세는 반영되지 않습니다.</li>
-            <li>정확한 신고는 세무회계강남에 문의해 주세요. <a href="tel:010-4454-2429">010-4454-2429</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <div class="ui-slot" data-ui-slot="0"></div>
     </div>
   </div>
 
@@ -314,301 +158,8 @@
       </form>
     </div>
   </div>
-  <!-- 부가세 신고 의뢰 -->
-  <div id="filingModal" class="fmodal" onclick="if (event.target === this) closeFiling()">
-    <div class="fbox" role="dialog" aria-labelledby="filingTitle">
-      <button type="button" class="fclose" onclick="closeFiling()" aria-label="닫기">&times;</button>
-      <form id="filingForm" onsubmit="submitFiling(event)">
-        <h3 id="filingTitle">부가가치세 신고 의뢰</h3>
-        <p class="fdesc">아래 내용을 남겨주시면 연락드리겠습니다.</p>
-        <div class="fsum" id="filingSum"></div>
-        <div class="form-group"><label for="filingName">성함</label><input type="text" id="filingName" maxlength="50" autocomplete="name" required></div>
-        <div class="form-group"><label for="filingPhone">연락받으실 연락처</label><input type="tel" id="filingPhone" maxlength="30" placeholder="010-0000-0000" autocomplete="tel" required></div>
-        <div class="freq">
-          <div class="freq-title">요청사항</div>
-          <div class="form-group"><label for="filingBiz">1. 업종</label><input type="text" id="filingBiz" maxlength="60" placeholder="예: 음식점업 (한식), 인테리어 공사업" required></div>
-          <div class="form-group"><label for="filingSales">2. 매출액 <span class="hint">(이번 과세기간 · 공급가액, 계산 결과로 채워 둠)</span></label><input type="text" id="filingSales" inputmode="numeric" maxlength="20" placeholder="0" required></div>
-          <div class="form-group"><label for="filingStaff">3. 직원수</label><input type="text" id="filingStaff" inputmode="numeric" maxlength="10" placeholder="예: 3명 (없으면 0명)" required></div>
-          <div class="form-group" style="margin-bottom:0"><label for="filingMemo">4. 이외 요청사항 <span class="hint">(선택)</span></label><textarea id="filingMemo" rows="3" maxlength="900" placeholder="통화 가능한 시간, 문의하실 내용 등"></textarea></div>
-        </div>
-        <label class="check-line" style="margin: 0 0 16px;"><input type="checkbox" id="filingAgree" required> <span>입력한 정보와 계산 내용(매출·매입 금액, 예상세액)을 세무회계강남에 전달하는 데 동의합니다.</span></label>
-        <button type="submit" id="filingSubmit" class="btn btn-main" style="width:100%;padding:12px">신고 의뢰 보내기</button>
-      </form>
-      <div id="filingDone" class="hidden" style="text-align:center;padding:10px 0">
-        <h3>신고 의뢰가 접수되었습니다</h3>
-        <p class="fdesc">세무사가 계산 내용을 확인한 뒤<br>남겨 주신 연락처로 연락드리겠습니다.</p>
-        <p class="fdesc" style="margin-bottom:18px">급하신 경우 아래 번호로 전화 또는 문자 주세요!<br><a href="tel:010-4454-2429" style="color:#8a6d3b;font-weight:600;font-size:17px;display:inline-block;margin-top:6px">010-4454-2429</a></p>
-        <button type="button" class="btn btn-outline" onclick="closeFiling()">닫기</button>
-      </div>
-    </div>
-  </div>
+  <div data-ui-slot="1" hidden></div>
   <div id="result" style="display:none"></div><!-- login.js가 찾는 칸 (이 계산기에서는 쓰지 않음) -->
-
-<script>
-(function () {
-  const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-
-  const $ = (id) => document.getElementById(id);
-  const inputs = {};
-  document.querySelectorAll('input[data-k]').forEach((el) => {
-    inputs[el.dataset.k] = el;
-    el.setAttribute('inputmode', 'numeric');
-    el.addEventListener('input', () => el.classList.remove('filled'));
-    el.addEventListener('blur', () => { if (el.value.trim() !== '') el.value = fmt(num(el.value)); });
-  });
-  const num = (v) => { const n = parseInt(String(v || '').replace(/[^\d-]/g, ''), 10); return isNaN(n) ? 0 : n; };
-  const fmt = (n) => n.toLocaleString('ko-KR');
-  const val = (k) => num(inputs[k].value);
-
-  function syncType() {
-    $('rateBox').style.display = $('taxType').value === 'simple' ? '' : 'none';
-    const corp = $('entity').value === 'corp';
-    $('cardEligible').disabled = corp; $('etaxEligible').disabled = corp;
-  }
-  $('taxType').addEventListener('change', syncType);
-  $('entity').addEventListener('change', syncType);
-
-  // ===== PDF 올리기 =====
-  const drop = $('drop'), fileIn = $('pdfFile');
-  ['dragenter', 'dragover'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', (ev) => { const f = ev.dataTransfer.files[0]; if (f) handleFile(f); });
-  fileIn.addEventListener('change', () => { if (fileIn.files[0]) handleFile(fileIn.files[0]); fileIn.value = ''; });
-
-  let pdfReady = null;
-  const loadPdfJs = () => window.pdfjsLib ? Promise.resolve() : (pdfReady = pdfReady || new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js';
-    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; ok(); };
-    s.onerror = () => { pdfReady = null; no(new Error('pdf.js load failed')); };
-    document.head.appendChild(s);
-  }));
-
-  async function handleFile(file) {
-    const msg = $('pdfMsg');
-    msg.className = 'pdf-msg'; msg.textContent = 'PDF를 읽는 중입니다…';
-    try {
-      await loadPdfJs();
-      const data = await parseHometaxPdf(await file.arrayBuffer());
-      const n = applyData(data);
-      if (n === 0) throw new Error('no values');
-      msg.className = 'pdf-msg ok';
-      msg.textContent = `✔ ${data.info.name ? data.info.name + ' · ' : ''}${data.info.period || ''} 자료에서 ${n}개 항목을 불러왔습니다. 금액을 확인한 뒤 ‘예상세액 확인하기’를 누르세요.`;
-    } catch (e) {
-      console.error(e);
-      msg.className = 'pdf-msg err';
-      msg.textContent = '이 PDF에서 금액을 읽지 못했습니다. 홈택스 ‘부가가치세 신고자료 통합조회’ 화면을 PDF로 저장한 파일인지 확인하시거나, 금액을 직접 입력해 주세요.';
-    }
-  }
-
-  // 홈택스 화면 PDF에서 글자와 위치를 읽어 표의 칸에 맞춤
-  async function parseHometaxPdf(buf) {
-    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
-    let items = [], W = 0, yOff = 0;
-    for (let p = 1; p <= pdf.numPages; p++) {
-      const page = await pdf.getPage(p);
-      const vp = page.getViewport({ scale: 1 });
-      W = vp.width;
-      const tc = await page.getTextContent();
-      tc.items.forEach((it) => {
-        const s = it.str.trim(); if (!s) return;
-        const x = it.transform[4], h = Math.abs(it.transform[3]) || 8;
-        items.push({ s, x, x2: x + it.width, y: yOff + vp.height - it.transform[5] - h / 2 });
-      });
-      yOff += vp.height;
-    }
-    return extract(mergeFragments(items), W);
-  }
-
-  // 같은 줄에서 붙어 있는 글자 조각을 합침
-  function mergeFragments(items) {
-    items.sort((a, b) => (Math.abs(a.y - b.y) < 2 ? a.x - b.x : a.y - b.y));
-    const out = [];
-    for (const it of items) {
-      const last = out[out.length - 1];
-      if (last && Math.abs(last.y - it.y) < 2 && it.x - last.x2 < 1.5 && it.x >= last.x) { last.s += it.s; last.x2 = it.x2; }
-      else out.push({ ...it });
-    }
-    return out;
-  }
-
-  function extract(items, W) {
-    const info = {};
-    const find = (re) => items.find((i) => re.test(i.s));
-    const rightOf = (labelRe, maxX) => {
-      const lb = find(labelRe); if (!lb) return '';
-      return items.filter((i) => i !== lb && Math.abs(i.y - lb.y) < 4 && i.x > lb.x2 && i.x < maxX)
-        .sort((a, b) => a.x - b.x).map((i) => i.s).join(' ').trim();
-    };
-    info.type = rightOf(/^신고유형/, W * 0.5);
-    info.rate = rightOf(/^간이부가율/, W);
-    info.name = rightOf(/^상호/, W);
-    const per = find(/\d{8}\s*-\s*\d{8}/); info.period = per ? per.s.match(/\d{8}\s*-\s*\d{8}/)[0].replace(/\s/g, '') : '';
-    const bn = find(/\d{3}-\d{2}-\d{5}/); info.bizNo = bn ? bn.s.match(/\d{3}-\d{2}-\d{5}/)[0] : '';
-
-    // 표 시작(매출 머리글)과 공제항목 구역 경계
-    const head = items.find((i) => /^공급가액/.test(i.s));
-    const top = head ? head.y : 0;
-    const dedHead = items.find((i) => /^금액\(원\)/.test(i.s) && i.y > top);
-    const ded = items.find((i) => /^예정고지세액/.test(i.s));
-    const split = dedHead ? dedHead.y : (ded ? ded.y - 8 : Infinity);
-
-    const L = [ // [키, 왼쪽/오른쪽, 구역(A 매출·매입 / B 공제), 항목 이름]
-      ['s_etax', 'L', 'A', /^전자세금계산서/], ['s_einv', 'L', 'A', /^전자계산서/], ['s_card', 'L', 'A', /^신용카드/],
-      ['s_cash', 'L', 'A', /^현금영수증/], ['s_agency', 'L', 'A', /^판매/],
-      ['p_etax', 'R', 'A', /^전자세금계산서/], ['p_einv', 'R', 'A', /^전자계산서/], ['p_card', 'R', 'A', /^사업용/],
-      ['p_cash', 'R', 'A', /^현금영수증/], ['p_cargo', 'R', 'A', /^화물/],
-      ['d_prenotice', 'L', 'B', /^예정고지/], ['d_prerefund', 'L', 'B', /미환급/], ['d_simple_assess', 'L', 'B', /^예정부과/],
-      ['d_simple_report', 'L', 'B', /^예정신고세액/], ['d_buyerpay', 'L', 'B', /^매입자납부/], ['d_cardagent', 'L', 'B', /^신용카드사/],
-      ['x_cashstmt', 'R', 'B', /^현금매출명세서/], ['x_rentstmt', 'R', 'B', /^부동산임대/],
-      ['u_cardcredit', 'R', 'B', /^신용카드매출전표/], ['u_etaxcredit', 'R', 'B', /^전자세금계산서/],
-    ];
-    const inSide = (i, side) => side === 'L' ? (i.x > W * 0.09 && i.x < W * 0.3) : (i.x > W * 0.55 && i.x < W * 0.75);
-    const inSec = (i, sec) => i.y > top && (sec === 'A' ? i.y < split : i.y > split);
-    const anchors = [];
-    for (const [key, side, sec, re] of L) {
-      const a = items.find((i) => re.test(i.s) && inSide(i, side) && inSec(i, sec) && !anchors.some((x) => x.it === i));
-      if (a) anchors.push({ key, side, sec, it: a });
-    }
-
-    // 숫자(또는 Y/N) 칸을 같은 쪽·같은 구역에서 높이가 가장 가까운 항목 이름에 붙임
-    const values = {};
-    for (const v of items.filter((i) => i.y > top && (/^-?[\d,]+$/.test(i.s) || /^[YN]$/.test(i.s)))) {
-      const side = (v.x + v.x2) / 2 < W * 0.5 ? 'L' : 'R';
-      const sec = v.y < split ? 'A' : 'B';
-      let best = null, bd = 16;
-      for (const a of anchors) {
-        if (a.side !== side || a.sec !== sec) continue;
-        const d = Math.abs(a.it.y - v.y);
-        if (d < bd) { bd = d; best = a; }
-      }
-      if (best) (values[best.key] = values[best.key] || []).push(v);
-    }
-    const out = {};
-    for (const k in values) {
-      const arr = values[k].sort((a, b) => a.x - b.x).map((v) => v.s);
-      if (/^(s_etax|s_cash|p_etax|p_card|p_cash|p_cargo)$/.test(k)) {
-        out[k + '_amt'] = arr[0]; if (arr[1] !== undefined) out[k + '_tax'] = arr[1];
-      } else out[k] = arr[0];
-    }
-    return { info, values: out };
-  }
-
-  function applyData({ info, values }) {
-    let n = 0;
-    Object.values(inputs).forEach((el) => el.classList.remove('filled'));
-    for (const k in values) {
-      if (inputs[k]) { inputs[k].value = fmt(num(values[k])); inputs[k].classList.add('filled'); n++; }
-    }
-    if (/간이/.test(info.type)) $('taxType').value = 'simple';
-    else if (/일반/.test(info.type)) $('taxType').value = 'general';
-    const rate = num(info.rate);
-    if (rate && [...$('simpleRate').options].some((o) => +o.value === rate)) $('simpleRate').value = String(rate);
-    if (info.bizNo) { // 사업자번호 가운데 두 자리로 법인 판단
-      const mid = +info.bizNo.split('-')[1];
-      $('entity').value = [81, 82, 84, 85, 86, 87, 88].includes(mid) ? 'corp' : 'individual';
-    }
-    if (info.period) {
-      $('period').value = info.period;
-      const end = info.period.slice(-4);
-      $('reportKind').value = (end === '0331' || end === '0930' || (/간이/.test(info.type) && end === '0630')) ? 'prelim' : 'final';
-    }
-    syncType();
-    return n;
-  }
-
-  // ===== 예상세액 계산 (세율·공제 계산은 서버 Apps Script Vat.gs) =====
-  $('calcBtn').addEventListener('click', async () => {
-    const btn = $('calcBtn');
-    const input = collectInput();
-    btn.disabled = true; btn.innerText = '계산하는 중...';
-    try {
-      const res = await api('/api/calculate', input);
-      if (!res.ok) {
-        alert((res.data && res.data.message) || '계산하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-        if (res.status === 401) refreshUser();
-        return;
-      }
-      const r = res.data.result;
-      const due = r.due;
-      const rows = r.rows.map((x) => [x.label, x.value, x.minus ? 'm' : x.total ? 't' : '', x.note || '']);
-      rows.push([due >= 0 ? '예상 납부세액' : '예상 환급세액', Math.abs(due), 't', '']);
-      $('bigLbl').textContent = due >= 0 ? '이번에 낼 예상 부가세' : '돌려받을 예상 부가세';
-      $('bigAmt').textContent = fmt(Math.abs(due)) + '원';
-      $('bigSub').textContent = r.exempt ? '연 매출 4,800만원 미만이라 납부의무가 면제됩니다'
-        : ($('period').value ? '과세기간 ' + $('period').value.replace(/(\d{4})(\d{2})(\d{2})/g, '$1.$2.$3') : '');
-      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      $('resTable').innerHTML = rows.map(([n, a, c, d]) =>
-        `<tr class="${c}"><td>${esc(n)}${d ? `<span class="hint">${esc(d)}</span>` : ''}</td><td>${c === 'm' || a < 0 ? '− ' : ''}${fmt(Math.abs(a))}원</td></tr>`).join('');
-      lastInput = input;
-      lastInput.due = due;
-      $('resultEmpty').style.display = 'none';
-      $('resultBox').style.display = 'block';
-      if (window.innerWidth < 900) $('resultBox').scrollIntoView({ behavior: 'smooth' });
-    } catch (error) {
-      console.error('통신 에러:', error);
-      alert('서버와 통신하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    } finally {
-      btn.disabled = false; btn.innerText = '예상세액 확인하기';
-    }
-  });
-
-  // ===== 부가세 신고 의뢰 =====
-  let lastInput = null;
-  function collectInput() {
-    const o = { product: 'vat', taxType: $('taxType').value, entity: $('entity').value, reportKind: $('reportKind').value,
-      period: $('period').value.trim(), simpleRate: +$('simpleRate').value,
-      cardEligible: $('cardEligible').checked, etaxEligible: $('etaxEligible').checked };
-    for (const k in inputs) o[k] = val(k);
-    return o;
-  }
-  // 입력을 고치면 다시 확인해야 의뢰할 수 있게
-  document.getElementById('form').addEventListener('input', () => { lastInput = null; });
-  document.getElementById('form').addEventListener('change', () => { lastInput = null; });
-
-  window.openFiling = function () {
-    if (!lastInput) { alert('입력이 바뀌었습니다. [예상세액 확인하기]를 다시 눌러 주세요.'); return; }
-    const d = lastInput.due;
-    $('filingSum').innerHTML = `${$('taxType').value === 'simple' ? '간이과세자' : '일반과세자'}${lastInput.period ? ' · ' + lastInput.period.replace(/(\d{4})(\d{2})(\d{2})/g, '$1.$2.$3') : ''}<br>`
-      + `<b>${d >= 0 ? '예상 납부세액' : '예상 환급세액'} ${fmt(Math.abs(d))}원</b>`;
-    const sales = lastInput.s_etax_amt + Math.round(lastInput.s_card / 1.1) + lastInput.s_cash_amt
-      + Math.round(lastInput.s_agency / 1.1) + Math.round(lastInput.s_other / 1.1) + lastInput.s_einv;
-    $('filingSales').value = fmt(sales) + '원';
-    $('filingForm').classList.remove('hidden');
-    $('filingDone').classList.add('hidden');
-    $('filingModal').classList.add('open');
-    setTimeout(() => $('filingName').focus(), 50);
-  };
-  $('filingSales').addEventListener('blur', (e) => { const n = num(e.target.value); e.target.value = n ? fmt(n) + '원' : ''; });
-  const staffText = () => { const t = $('filingStaff').value.trim(); return /^\d+$/.test(t) ? t + '명' : t; };
-  window.closeFiling = function () { $('filingModal').classList.remove('open'); };
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeFiling(); });
-  window.submitFiling = async function (event) {
-    event.preventDefault();
-    if (!lastInput) { alert('입력이 바뀌었습니다. [예상세액 확인하기]를 다시 눌러 주세요.'); window.closeFiling(); return; }
-    const btn = $('filingSubmit');
-    btn.disabled = true; btn.innerText = '보내는 중...';
-    try {
-      const res = await api('/api/request-filing', { ...lastInput, name: $('filingName').value.trim(), phone: $('filingPhone').value.trim(), memo: [`1. 업종: ${$('filingBiz').value.trim()}`, `2. 매출액: ${$('filingSales').value.trim()}`,
-        `3. 직원수: ${staffText()}`, `4. 이외 요청사항: ${$('filingMemo').value.trim() || '-'}`].join('\n'),
-        bizType: $('filingBiz').value.trim(), sales: num($('filingSales').value), staff: staffText() });
-      if (!res.ok) {
-        alert((res.data && res.data.message) || '신고 의뢰를 보내지 못했습니다. 010-4454-2429로 연락 주세요.');
-        if (res.status === 401) refreshUser();
-        return;
-      }
-      $('filingForm').classList.add('hidden');
-      $('filingDone').classList.remove('hidden');
-    } catch (error) {
-      console.error('통신 에러:', error);
-      alert('서버와 통신하지 못했습니다. 010-4454-2429로 연락 주세요.');
-    } finally {
-      btn.disabled = false; btn.innerText = '신고 의뢰 보내기';
-    }
-  };
-
-  syncType();
-})();
-</script>
 
   <!-- 다른 계산기와 같은 회원 로그인 (이용권 없이 로그인만 하면 사용) -->
   <script src="../양도세계산기/js/login.js?v=20261204spin2"></script>
@@ -625,6 +176,8 @@
       document.getElementById('lockOverlay').style.display = loggedIn ? 'none' : 'flex';
       document.getElementById('lockWrap').classList.toggle('locked', !loggedIn);
       document.getElementById('planStatus').innerText = loggedIn && user.name ? `${user.name}님` : '';
+      // 서식 · 화면 코드는 로그인한 회원에게만 서버(Apps Script Ui.gs)에서 받아 넣음
+      syncCalcUi(loggedIn, [user]);
     };
   </script>
 </body>
