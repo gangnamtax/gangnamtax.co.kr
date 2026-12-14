@@ -93,7 +93,7 @@
             "name": "강동구 세무사 사무소에서 어떤 업무를 맡기면 되나요?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "양도소득세·상속세·증여세 신고와 절세 상담, 법인·개인사업자 기장과 부가가치세·종합소득세·법인세 신고대리, 세무조사 대응과 조세불복을 맡습니다."
+                "text": "<p>양도·상속·증여 등 세금 신고와 절세 상담부터 사업자 기장, 세무조사 대응까지 맡고 있습니다.</p><ol><li>양도소득세 신고와 절세 상담</li><li>상속세·증여세 신고와 절세 상담</li><li>법인·개인사업자 기장 대리</li><li>부가가치세·종합소득세·법인세 신고 대리</li><li>세무조사 대응과 조세불복</li></ol>"
             }
         },
         {
@@ -221,6 +221,9 @@
         .faq-list details[open] summary::after { content: '−'; }
         .faq-list details p { padding: 0 0 18px 24px; color: var(--text); font-size: 15px; line-height: 1.75; word-break: keep-all; }
         .faq-list details p a { color: var(--navy); text-decoration: underline; }
+        .faq-list details p:has(+ ol) { padding-bottom: 8px; }
+        .faq-list details ol { margin: 0; padding: 0 0 18px 44px; color: var(--text); font-size: 15px; line-height: 1.9; word-break: keep-all; }
+        .faq-list details ol li::marker { color: var(--navy); font-weight: 700; }
         section[id] { scroll-margin-top: 68px; }
         .about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 36px; }
         .about-profile { text-align: center; }
@@ -796,7 +799,14 @@
                 </details>
                 <details>
                     <summary>강동구 세무사 사무소에서 어떤 업무를 맡기면 되나요?</summary>
-                    <p>양도소득세·상속세·증여세 신고와 절세 상담, 법인·개인사업자 기장과 부가가치세·종합소득세·법인세 신고대리, 세무조사 대응과 조세불복을 맡습니다.</p>
+                    <p>양도·상속·증여 등 세금 신고와 절세 상담부터 사업자 기장, 세무조사 대응까지 맡고 있습니다.</p>
+                    <ol>
+                        <li>양도소득세 신고와 절세 상담</li>
+                        <li>상속세·증여세 신고와 절세 상담</li>
+                        <li>법인·개인사업자 기장 대리</li>
+                        <li>부가가치세·종합소득세·법인세 신고 대리</li>
+                        <li>세무조사 대응과 조세불복</li>
+                    </ol>
                 </details>
                 <details>
                     <summary>상담은 누가 하나요?</summary>
