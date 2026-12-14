@@ -188,6 +188,9 @@
         .location-info dd { font-size: 16px; font-weight: 500; margin: 2px 0 0; }
         @media (min-width: 1000px) { .location-info .one-line { white-space: nowrap; } }
         .location-info .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+        #location .location-info { background: var(--bg); }
+        .location-info .btns .btn:not(.btn-navy) { background: #fff; }
+        .location-info .btns .btn:not(.btn-navy):hover { border-color: var(--navy) !important; color: var(--navy); }
         .location-map { margin-top: 16px; border-radius: 10px; overflow: hidden; height: 380px; background: var(--bg); }
         .location-map iframe { width: 100%; height: 100%; border: 0; display: block; }
         @media (max-width: 640px) { .location-map { height: 300px; } }
@@ -195,6 +198,12 @@
         .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 15px; }
         .btn-sky { background: var(--sky); color: var(--navy-dark); }
         .btn-line { border: 1px solid #94a3b8; color: #fff; }
+        /* 버튼: 마우스를 올리면 살짝 위로 뜨고 색이 조금 바뀜 */
+        .btn { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15,23,42,.18); }
+        .btn-sky:hover { background: #b0cbf2; }
+        .btn-navy:hover { background: #2e3470; }
+        @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
 
         /* 세무사 소개 */
         .about { background: var(--bg); }
