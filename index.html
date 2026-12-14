@@ -238,6 +238,8 @@
         /* 섹션 배경: 흰색 ↔ 옅은 네이비(--bg) 번갈아 (소개 흰색 · 계산기 네이비 · 칼럼 흰색 · FAQ 네이비 · 오시는 길 흰색) */
         .calc { background: var(--bg); }
         #about, #location { background: #fff; }
+        #about .about-grid, #about .about-summary { background: var(--bg); }
+        #about .about-history li { border-bottom-color: #e2e8f0; }
         .calc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
         .calc-grid.three { grid-template-columns: repeat(3, 1fr); }
         .calc-part + .calc-part, .calc-part + .calc-row { margin-top: 36px; }
