@@ -235,7 +235,10 @@
         .section .sub { color: var(--muted); margin-bottom: 28px; }
 
         /* 양도세 계산기 배너 */
-        .calc { background: var(--bg); }
+        /* 섹션 배경: 옅은 네이비(--bg) ↔ 흰색 번갈아 (소개 · 계산기 · 칼럼 · FAQ · 오시는 길) */
+        .calc { background: #fff; }
+        .col-sec { background: var(--bg); }
+        #faq { background: #fff; }
         .calc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
         .calc-grid.three { grid-template-columns: repeat(3, 1fr); }
         .calc-part + .calc-part, .calc-part + .calc-row { margin-top: 36px; }
@@ -606,7 +609,7 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section col-sec" id="column">
         <div class="inner">
             <h2>세무사 칼럼</h2>
             <p class="sub">최근 개정 세법과 자주 묻는 세금 이야기</p>
