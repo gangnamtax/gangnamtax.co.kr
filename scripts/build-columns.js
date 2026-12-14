@@ -204,6 +204,105 @@ const ogThumb = t => `
     <meta name="twitter:image:alt" content="${esc(t.alt)}">
     <meta name="robots" content="max-image-preview:large">`;
 
+// ---------- 주제(탭)별 칼럼 페이지: column/<slug>/ ----------
+// 칼럼은 cats(원고의 cat: 칸)나 words(제목에 든 말)가 맞으면 그 주제에 들어감 (여러 주제에 들어갈 수 있음).
+// 원고에 topics: 칸(쉼표로 구분한 주제 이름)을 적으면 그 주제에도 넣음.
+// 칼럼이 하나도 없는 주제는 탭·페이지를 만들지 않고, 칼럼이 생기면 자동으로 나타남.
+const TOPICS = [
+    { group: 'tax', slug: 'yangdo', name: '양도소득세', cats: ['양도소득세'],
+      desc: '주택·토지·상가를 팔 때 내는 양도소득세의 비과세·감면 요건과 절세 방법을 실제 상담 사례로 정리했습니다.' },
+    { group: 'tax', slug: 'sangsok', name: '상속세', cats: ['상속세'],
+      desc: '상속세 신고 범위와 공제, 생전에 준비할 것, 신고 후 세무조사 대응까지 실제 상담 사례로 정리했습니다.' },
+    { group: 'tax', slug: 'jeungyeo', name: '증여세', cats: ['증여세'],
+      desc: '가족 간 부동산·현금 증여의 평가 기준과 증여세·취득세, 자금출처 소명을 실제 상담 사례로 정리했습니다.' },
+    { group: 'tax', slug: 'jongbu', name: '종합부동산세', cats: ['종합부동산세'], words: /종부세|종합부동산세/,
+      desc: '종합부동산세 고지서 확인, 1세대 1주택 특례와 부부 공동명의 선택, 12월 신고로 바로잡는 방법을 정리했습니다.' },
+    { group: 'tax', slug: 'sodeuk', name: '종소세·법인세', cats: ['소득세', '종합소득세', '법인세'],
+      desc: '개인사업자 종합소득세와 법인세, 중간예납과 소득공제까지 사업자가 챙길 세금을 정리했습니다.' },
+    { group: 'tax', slug: 'jaegaebal', name: '재개발·재건축', cats: ['재개발·재건축'], words: /재개발|재건축/, guide: '/jaegaebal/',
+      desc: '재개발·재건축 조합원 입주권과 분양권, 단계별 증여·양도 세금을 강남구청 재개발·재건축 상담위원 경험으로 정리했습니다.' },
+    { group: 'biz', slug: 'geonseol', name: '건설업', cats: ['건설업'],
+      desc: '건설업 기장과 실질자본금 관리, 현장별 원가와 노무비 처리를 정리했습니다.' },
+    { group: 'biz', slug: 'imdae', name: '부동산 임대업', cats: ['부동산임대업', '부동산매매업', '부동산매매·임대업'],
+      desc: '상가·주택 임대사업자의 장부 신고와 추계 신고, 임대 결손금 처리를 정리했습니다.' },
+    { group: 'biz', slug: 'jejo-domae', name: '제조업·도소매업', cats: ['제조업', '도소매업'], words: /제조업|도소매/,
+      desc: '제조업 원가명세서와 재고 평가, 수입 도소매업 회계처리, 놓치기 쉬운 세액공제를 정리했습니다.' },
+    { group: 'biz', slug: 'byeongwon', name: '병의원·보건업', cats: ['병의원', '보건업', '병의원·보건업'],
+      desc: '병의원·약국 등 보건업 사업자의 세무를 정리했습니다.' },
+    { group: 'biz', slug: 'singyu', name: '신규사업자', cats: ['신규사업자'],
+      desc: '처음 사업을 시작할 때 사업자등록과 장부, 세금 신고 일정을 정리했습니다.' }
+];
+const GROUPS = { tax: '세목별', biz: '업종별' };
+
+function topicCols(topic, all) {
+    return all.filter(c => topic.cats.includes(c.cat) || (topic.words && topic.words.test(c.title)) ||
+        (c.topics || []).includes(topic.name) || (c.topics || []).includes(topic.slug));
+}
+// 칼럼이 있는 주제만 [{...topic, cols}] 로
+const liveTopics = all => TOPICS.map(t => ({ ...t, cols: topicCols(t, all) })).filter(t => t.cols.length);
+const topicUrl = t => `/column/${t.slug}/`;
+// 칼럼의 대표 주제(경로 표시용): cat: 칸과 같은 주제, 없으면 처음 맞는 주제
+const mainTopic = col => TOPICS.find(t => t.cats.includes(col.cat)) || TOPICS.find(t => topicCols(t, [col]).length);
+
+// 칼럼 목록·주제 페이지 위의 주제 버튼
+function topicBar(topics, current, total) {
+    const row = g => {
+        const ts = topics.filter(t => t.group === g);
+        return ts.length ? `<div class="topic-row"><span class="topic-label">${GROUPS[g]}</span>${ts.map(t =>
+            `<a href="${topicUrl(t)}"${t.slug === current ? ' class="on" aria-current="page"' : ''}>${esc(t.name)}<i>${t.cols.length}</i></a>`).join('')}</div>` : '';
+    };
+    return `<nav class="topic-bar" aria-label="주제별 칼럼"><div class="topic-row"><span class="topic-label">전체</span><a href="/column/"${current ? '' : ' class="on" aria-current="page"'}>전체 칼럼<i>${total}</i></a></div>${row('tax')}${row('biz')}</nav>`;
+}
+
+function topicPage(topic, topics, total) {
+    const url = `${SITE}${topicUrl(topic)}`;
+    const title = `${topic.name} 칼럼 | 세무회계강남 김하원 세무사`;
+    const ld = [
+        {
+            '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${topic.name} 칼럼`, description: topic.desc, url, inLanguage: 'ko', publisher: PUBLISHER,
+            mainEntity: { '@type': 'ItemList', itemListElement: topic.cols.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/column/${c.id}.html`, name: c.title })) }
+        },
+        {
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '세무사 칼럼', item: `${SITE}/column/` },
+                { '@type': 'ListItem', position: 3, name: topic.name, item: url }
+            ]
+        }
+    ];
+    return `<!DOCTYPE html>
+<html lang="ko">
+<head>${HEAD_COMMON}${OG_MAIN}
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(topic.desc)}">
+    <link rel="canonical" href="${url}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${esc(title)}">
+    <meta property="og:description" content="${esc(topic.desc)}">
+    <meta property="og:url" content="${url}">
+    ${jsonLd(ld)}
+</head>
+<body>
+${NAV}
+
+    <main class="inner article-wrap">
+        <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> › <a href="/column/">세무사 칼럼</a> › <span>${esc(topic.name)}</span></nav>
+        <header class="list-head">
+            <h1>${esc(topic.name)} 칼럼</h1>
+            <p>${esc(topic.desc)}</p>
+        </header>
+        ${topicBar(topics, topic.slug, total)}
+        ${topic.guide ? `<a class="topic-guide" href="${topic.guide}">${esc(topic.name)} 세금 상담 안내 페이지 보기 →</a>` : ''}
+        <ul class="col-list big">${topic.cols.map(listItem).join('')}</ul>
+        <a class="col-all" href="/contact/">${esc(topic.name)} 상담 신청하기 →</a>
+    </main>
+${FOOTER}
+</body>
+</html>
+`;
+}
+
 // ---------- 페이지 틀 ----------
 const HEAD_COMMON = `
     <meta charset="UTF-8">
@@ -290,7 +389,7 @@ function articlePage(col, src, all) {
 ${NAV}
 
     <main class="inner article-wrap">
-        <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> › <a href="/column/">세무사 칼럼</a> › <span>${esc(col.cat)}</span></nav>
+        <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> › <a href="/column/">세무사 칼럼</a> › ${(t => t && topicCols(t, all).length ? `<a href="${topicUrl(t)}">${esc(t.name)}</a>` : `<span>${esc(col.cat)}</span>`)(mainTopic(col))}</nav>
         <article class="article">
             <header class="article-head">
                 <div class="col-meta"><span class="col-cat">${esc(col.cat)}</span><time datetime="${isoDate(col.date)}">${esc(col.date)}</time></div>
@@ -323,7 +422,7 @@ ${FOOTER}
 
 const listItem = c => `<li><a href="/column/${c.id}.html"><div class="col-meta"><span class="col-cat">${esc(c.cat)}</span><time datetime="${isoDate(c.date)}">${esc(c.date)}</time></div><span class="col-title">${esc(c.title)}</span><span class="col-desc">${esc(c.description)}</span></a></li>`;
 
-function indexPage(all) {
+function indexPage(all, topics) {
     const url = `${SITE}/column/`;
     const desc = '김하원 세무사가 실제 상담 사례로 풀어 쓴 세금 이야기를 만나 보세요.';
     const ld = {
@@ -351,6 +450,7 @@ ${NAV}
             <h1>세무사 칼럼</h1>
             <p>${esc(desc)}</p>
         </header>
+        ${topics.length ? topicBar(topics, '', all.length) : ''}
         ${all.length ? `<ul class="col-list big">${all.map(listItem).join('')}</ul>` : '<p class="empty">첫 칼럼을 준비하고 있습니다.</p>'}
         <a class="col-all" href="https://blog.naver.com/${BLOG_ID}" target="_blank" rel="noopener">네이버 블로그 상담 사례 보기 →</a>
     </main>
@@ -360,14 +460,14 @@ ${FOOTER}
 `;
 }
 
-// ---------- 홈 화면(index.html) '세무사 칼럼': 최신 칼럼 1개(요약·핵심) + 다음 5개 목록 ----------
+// ---------- 홈 화면(index.html) '세무사 칼럼': [최신 칼럼 | 세목별 | 업종별] 탭 ----------
 // 원고의 '> **이 칼럼의 핵심**' 상자에 있는 목록을 홈 화면 핵심 내용으로 씀
 function corePoints(body) {
     const m = body.match(/^>\s*\*\*이 칼럼의 핵심\*\*\s*\n((?:>.*\n?)+)/m);
     return m ? m[1].split('\n').map(l => l.replace(/^>\s*/, '')).filter(l => /^[-*]\s+/.test(l)).map(l => l.replace(/^[-*]\s+/, '').replace(/\*\*/g, '')) : [];
 }
 
-function updateHome(list) {
+function updateHome(list, topics) {
     const file = path.join(ROOT, 'index.html');
     let html = fs.readFileSync(file, 'utf8');
     const nl = html.includes('\r\n') ? '\r\n' : '\n';
@@ -377,7 +477,8 @@ function updateHome(list) {
     const pad = m[1];
     const meta = c => `<span class="col-cat">${esc(c.cat)}</span><span>${esc(c.date)}</span>`;
     const [top, ...rest] = list;
-    const body = top ? [
+    // 최신 칼럼: 최신 1개(요약·핵심) + 다음 5개 목록
+    const latest = top ? [
         `<article class="col-feature">`,
         `    <div class="col-meta"><span class="col-new">NEW</span>${meta(top)}</div>`,
         `    <h3><a href="/column/${top.id}.html">${esc(top.title)}</a></h3>`,
@@ -390,6 +491,45 @@ function updateHome(list) {
         `    <li><a class="col-all" href="/column/">세무사 칼럼 전체 보기 →</a></li>`,
         `</ul>`
     ] : [`<a class="col-more" href="/column/">세무사 칼럼 보기 →</a>`];
+    // 세목별·업종별: 주제 버튼 + (왼쪽) 그 주제 최신 칼럼 요약 + (오른쪽) 다음 3개와 주제 페이지 링크
+    const topicPane = t => {
+        const [f, ...more] = t.cols;
+        return [
+            `    <div class="ct-topic" data-topic="${t.slug}">`,
+            `        <article class="ct-feat">`,
+            `            <div class="col-meta">${meta(f)}</div>`,
+            `            <h3><a href="/column/${f.id}.html">${esc(f.title)}</a></h3>`,
+            `            <p>${esc(f.description)}</p>`,
+            `            <a class="col-more" href="/column/${f.id}.html">칼럼 읽기 →</a>`,
+            `        </article>`,
+            `        <ul class="col-list">`,
+            ...more.slice(0, 3).map(c => `            <li><a href="/column/${c.id}.html"><div class="col-meta">${meta(c)}</div><span class="col-title">${esc(c.title)}</span></a></li>`),
+            ...(t.guide ? [`            <li><a class="col-all" href="${t.guide}">${esc(t.name)} 세금 상담 안내 →</a></li>`] : []),
+            `            <li><a class="col-all" href="${topicUrl(t)}">${esc(t.name)} 칼럼 전체 보기 (${t.cols.length}편) →</a></li>`,
+            `        </ul>`,
+            `    </div>`
+        ];
+    };
+    const groupPane = g => {
+        const ts = topics.filter(t => t.group === g);
+        return ts.length ? [
+            `<div class="ct-pane" id="ct-${g}" role="tabpanel" hidden>`,
+            `    <div class="ct-sub">${ts.map(t => `<a href="${topicUrl(t)}" data-topic="${t.slug}">${esc(t.name)} <i>${t.cols.length}</i></a>`).join('')}</div>`,
+            ...ts.flatMap(topicPane),
+            `</div>`
+        ] : [];
+    };
+    const groups = Object.keys(GROUPS).filter(g => topics.some(t => t.group === g));
+    const body = [
+        `<div class="ct-tabs" role="tablist">`,
+        `    <button type="button" role="tab" aria-selected="true" aria-controls="ct-latest">최신 칼럼</button>`,
+        ...groups.map(g => `    <button type="button" role="tab" aria-selected="false" aria-controls="ct-${g}">${GROUPS[g]}</button>`),
+        `</div>`,
+        `<div class="ct-pane" id="ct-latest" role="tabpanel">`,
+        ...latest.map(l => '    ' + l),
+        `</div>`,
+        ...groups.flatMap(groupPane)
+    ];
     const block = [`${pad}<!-- columns:home:start -->`, ...body.map(l => pad + l), `${pad}<!-- columns:home:end -->`].join(nl);
     return writeIfChanged(file, html.replace(re, block));
 }
@@ -422,11 +562,12 @@ function rssFeed(all) {
 }
 
 // ---------- sitemap.xml: <!-- columns:start --> ~ <!-- columns:end --> 사이를 칼럼 주소로 채움 ----------
-function updateSitemap(all) {
+function updateSitemap(all, topics) {
     let xml = fs.readFileSync(SITEMAP, 'utf8');
     const entry = (loc, lastmod, priority) => `    <url>\n        <loc>${loc}</loc>\n        <lastmod>${lastmod}</lastmod>\n        <priority>${priority}</priority>\n    </url>`;
     const block = ['    <!-- columns:start (scripts/build-columns.js가 자동으로 채움) -->',
         entry(`${SITE}/column/`, isoDate(all[0]?.date || dotDate(Date.now())), '0.8'),
+        ...topics.map(t => entry(`${SITE}${topicUrl(t)}`, isoDate(t.cols[0].updated || t.cols[0].date), '0.7')),
         ...all.map(c => entry(`${SITE}/column/${c.id}.html`, isoDate(c.updated || c.date), '0.7')),
         '    <!-- columns:end -->'].join('\n');
     if (/<!-- columns:start[\s\S]*?<!-- columns:end -->/.test(xml)) xml = xml.replace(/ *<!-- columns:start[\s\S]*?<!-- columns:end -->/, block);
@@ -473,6 +614,7 @@ async function main() {
             console.log(`새 칼럼: column/${id}.html ${m.title}`);
         }
         const next = { ...col, title: m.title, description: m.description, cat: m.cat, keywords: m.keywords || '' };
+        if (m.topics) next.topics = m.topics.split(',').map(x => x.trim()).filter(Boolean); else delete next.topics;
         // 원고를 고쳤으면 수정일 표시
         if (old.find(c => c.src === src.file) && (col.title !== next.title || col.description !== next.description || col.hash !== hash(src.body))) next.updated = today;
         next.hash = hash(src.body);
@@ -484,10 +626,12 @@ async function main() {
     THUMBS = await makeThumbs(list, sources);
     let changed = 0;
     for (const col of list) changed += writeIfChanged(path.join(OUT, `${col.id}.html`), articlePage(col, sources.find(s => s.file === col.src), list));
-    changed += writeIfChanged(path.join(OUT, 'index.html'), indexPage(list));
+    const topics = liveTopics(list);
+    changed += writeIfChanged(path.join(OUT, 'index.html'), indexPage(list, topics));
+    for (const t of topics) changed += writeIfChanged(path.join(OUT, t.slug, 'index.html'), topicPage(t, topics, list.length));
     changed += writeIfChanged(MANIFEST, JSON.stringify(list, null, 2) + '\n');
-    changed += updateSitemap(list);
-    changed += updateHome(list);
+    changed += updateSitemap(list, topics);
+    changed += updateHome(list, topics);
     changed += writeIfChanged(path.join(OUT, 'rss.xml'), rssFeed(list));
     console.log(changed ? `칼럼 ${list.length}개, 파일 ${changed}개 갱신` : '칼럼 변경 없음');
 }

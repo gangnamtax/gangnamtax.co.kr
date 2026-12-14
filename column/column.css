@@ -78,6 +78,17 @@ th { background: var(--bg); color: var(--navy); font-weight: 700; white-space: n
 .cta .blog-link a { color: var(--sky); text-decoration: underline; }
 
 /* 칼럼 목록 */
+/* 주제(세목별·업종별) 버튼 */
+.topic-bar { display: grid; gap: 10px; margin-bottom: 22px; padding: 16px 18px; background: var(--bg); border-radius: 14px; }
+.topic-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.topic-label { width: 52px; font-size: 13px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+.topic-row a { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.topic-row a i { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 4px; }
+.topic-row a:hover { border-color: var(--green); color: #0f7a4e; }
+.topic-row a.on { background: var(--green); border-color: var(--green); color: #fff; }
+.topic-row a.on i { color: #d9f2e5; }
+.topic-guide { display: block; margin: -8px 0 16px; font-size: 14px; font-weight: 700; color: var(--green); }
+.topic-guide:hover { text-decoration: underline; }
 .related { margin-top: 48px; }
 .related h2 { font-size: 20px; color: var(--navy); margin-bottom: 12px; }
 .list-head { margin-bottom: 24px; }
@@ -107,4 +118,6 @@ footer a:hover { color: #fff; }
     .article-body h2 { font-size: 20px; margin-top: 40px; }
     .cta { padding: 22px 18px; }
     .col-list { padding: 4px 16px; }
+    .topic-bar { padding: 14px; }
+    .topic-label { width: 100%; }
 }
