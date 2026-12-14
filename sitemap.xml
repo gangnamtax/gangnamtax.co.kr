@@ -105,7 +105,7 @@
     <!-- columns:start (scripts/build-columns.js가 자동으로 채움) -->
     <url>
         <loc>https://gangnamtax.co.kr/column/</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -130,7 +130,7 @@
     </url>
     <url>
         <loc>https://gangnamtax.co.kr/column/sodeuk/</loc>
-        <lastmod>2026-11-23</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -151,6 +151,11 @@
     <url>
         <loc>https://gangnamtax.co.kr/column/jejo-domae/</loc>
         <lastmod>2026-10-19</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224512271159.html</loc>
+        <lastmod>2026-12-14</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -271,6 +276,26 @@
     <url>
         <loc>https://gangnamtax.co.kr/column/224399658785.html</loc>
         <lastmod>2026-09-17</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224397563235.html</loc>
+        <lastmod>2026-09-14</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224393135949.html</loc>
+        <lastmod>2026-09-10</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224390806050.html</loc>
+        <lastmod>2026-09-07</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://gangnamtax.co.kr/column/224389765035.html</loc>
+        <lastmod>2026-09-03</lastmod>
         <priority>0.7</priority>
     </url>
     <!-- columns:end -->
