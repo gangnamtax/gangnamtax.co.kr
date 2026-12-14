@@ -233,25 +233,41 @@ const TOPICS = [
       desc: '처음 사업을 시작할 때 사업자등록과 장부, 세금 신고 일정을 정리했습니다.' }
 ];
 const GROUPS = { tax: '세목별', biz: '업종별' };
+// 위 목록에 없는 새 분류(cat:)는 칼럼이 AUTO_MIN편 이상 모이면 그 이름으로 탭·페이지를 자동으로 만듦
+// (이름이 '~세'로 끝나면 세목별, 그 밖에는 업종별). 특정 주제가 아닌 분류는 탭으로 만들지 않음.
+const AUTO_MIN = 2;
+const NOT_TOPIC = ['세무사 이야기', '세법', '업종별세법', '세무', '기타', '공지'];
+const slugOf = name => name.trim().replace(/[\/·\s]+/g, '-').replace(/[?#%&]/g, '');
 
 function topicCols(topic, all) {
     return all.filter(c => topic.cats.includes(c.cat) || (topic.words && topic.words.test(c.title)) ||
         (c.topics || []).includes(topic.name) || (c.topics || []).includes(topic.slug));
 }
 // 칼럼이 있는 주제만 [{...topic, cols}] 로
-const liveTopics = all => TOPICS.map(t => ({ ...t, cols: topicCols(t, all) })).filter(t => t.cols.length);
-const topicUrl = t => `/column/${t.slug}/`;
-// 칼럼의 대표 주제(경로 표시용): cat: 칸과 같은 주제, 없으면 처음 맞는 주제
-const mainTopic = col => TOPICS.find(t => t.cats.includes(col.cat)) || TOPICS.find(t => topicCols(t, [col]).length);
+function liveTopics(all) {
+    const known = new Set(TOPICS.flatMap(t => t.cats));
+    const count = {};
+    for (const c of all) if (!known.has(c.cat) && !NOT_TOPIC.includes(c.cat)) count[c.cat] = (count[c.cat] || 0) + 1;
+    const auto = Object.keys(count).filter(cat => count[cat] >= AUTO_MIN).sort((a, b) => a.localeCompare(b, 'ko')).map(cat => ({
+        group: /세$/.test(cat) ? 'tax' : 'biz', slug: slugOf(cat), name: cat, cats: [cat], auto: true,
+        desc: `${cat} 관련 세금 문제를 김하원 세무사가 실제 상담 사례로 풀어 정리했습니다.`
+    }));
+    if (auto.length) console.log(`자동으로 만든 주제 탭: ${auto.map(t => t.name).join(', ')}`);
+    const used = new Set(TOPICS.map(t => t.slug));
+    return [...TOPICS, ...auto.filter(t => !used.has(t.slug))].map(t => ({ ...t, cols: topicCols(t, all) })).filter(t => t.cols.length);
+}
+const topicUrl = t => `/column/${encodeURIComponent(t.slug)}/`;
+// 칼럼의 대표 주제(경로 표시용): cat: 칸과 같은 주제, 없으면 처음 맞는 주제 (topics = liveTopics 결과)
+const mainTopic = (col, topics) => topics.find(t => t.cats.includes(col.cat)) || topics.find(t => topicCols(t, [col]).length);
 
 // 칼럼 목록·주제 페이지 위의 주제 버튼
 function topicBar(topics, current, total) {
     const row = g => {
         const ts = topics.filter(t => t.group === g);
         return ts.length ? `<div class="topic-row"><span class="topic-label">${GROUPS[g]}</span>${ts.map(t =>
-            `<a href="${topicUrl(t)}"${t.slug === current ? ' class="on" aria-current="page"' : ''}>${esc(t.name)}<i>${t.cols.length}</i></a>`).join('')}</div>` : '';
+            `<a href="${topicUrl(t)}"${t.slug === current ? ' class="on" aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</div>` : '';
     };
-    return `<nav class="topic-bar" aria-label="주제별 칼럼"><div class="topic-row"><span class="topic-label">전체</span><a href="/column/"${current ? '' : ' class="on" aria-current="page"'}>전체 칼럼<i>${total}</i></a></div>${row('tax')}${row('biz')}</nav>`;
+    return `<nav class="topic-bar" aria-label="주제별 칼럼"><div class="topic-row"><span class="topic-label">전체</span><a href="/column/"${current ? '' : ' class="on" aria-current="page"'}>전체 칼럼</a></div>${row('tax')}${row('biz')}</nav>`;
 }
 
 function topicPage(topic, topics, total) {
@@ -345,7 +361,7 @@ const AUTHOR = { '@type': 'Person', name: '김하원', jobTitle: '세무사', wo
 const PUBLISHER = { '@type': 'Organization', name: '세무회계강남', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/images/icon-512.png` } };
 const jsonLd = obj => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n    </script>`;
 
-function articlePage(col, src, all) {
+function articlePage(col, src, all, topics) {
     const url = `${SITE}/column/${col.id}.html`;
     const { html, toc } = markdown(src.body);
     const metaDesc = metaDescription(src);
@@ -389,7 +405,7 @@ function articlePage(col, src, all) {
 ${NAV}
 
     <main class="inner article-wrap">
-        <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> › <a href="/column/">세무사 칼럼</a> › ${(t => t && topicCols(t, all).length ? `<a href="${topicUrl(t)}">${esc(t.name)}</a>` : `<span>${esc(col.cat)}</span>`)(mainTopic(col))}</nav>
+        <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> › <a href="/column/">세무사 칼럼</a> › ${(t => t ? `<a href="${topicUrl(t)}">${esc(t.name)}</a>` : `<span>${esc(col.cat)}</span>`)(mainTopic(col, topics))}</nav>
         <article class="article">
             <header class="article-head">
                 <div class="col-meta"><span class="col-cat">${esc(col.cat)}</span><time datetime="${isoDate(col.date)}">${esc(col.date)}</time></div>
@@ -505,7 +521,7 @@ function updateHome(list, topics) {
             `        <ul class="col-list">`,
             ...more.slice(0, 3).map(c => `            <li><a href="/column/${c.id}.html"><div class="col-meta">${meta(c)}</div><span class="col-title">${esc(c.title)}</span></a></li>`),
             ...(t.guide ? [`            <li><a class="col-all" href="${t.guide}">${esc(t.name)} 세금 상담 안내 →</a></li>`] : []),
-            `            <li><a class="col-all" href="${topicUrl(t)}">${esc(t.name)} 칼럼 전체 보기 (${t.cols.length}편) →</a></li>`,
+            `            <li><a class="col-all" href="${topicUrl(t)}">${esc(t.name)} 칼럼 전체 보기 →</a></li>`,
             `        </ul>`,
             `    </div>`
         ];
@@ -514,7 +530,7 @@ function updateHome(list, topics) {
         const ts = topics.filter(t => t.group === g);
         return ts.length ? [
             `<div class="ct-pane" id="ct-${g}" role="tabpanel" hidden>`,
-            `    <div class="ct-sub">${ts.map(t => `<a href="${topicUrl(t)}" data-topic="${t.slug}">${esc(t.name)} <i>${t.cols.length}</i></a>`).join('')}</div>`,
+            `    <div class="ct-sub">${ts.map(t => `<a href="${topicUrl(t)}" data-topic="${t.slug}">${esc(t.name)}</a>`).join('')}</div>`,
             ...ts.flatMap(topicPane),
             `</div>`
         ] : [];
@@ -625,8 +641,8 @@ async function main() {
     list.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
     THUMBS = await makeThumbs(list, sources);
     let changed = 0;
-    for (const col of list) changed += writeIfChanged(path.join(OUT, `${col.id}.html`), articlePage(col, sources.find(s => s.file === col.src), list));
     const topics = liveTopics(list);
+    for (const col of list) changed += writeIfChanged(path.join(OUT, `${col.id}.html`), articlePage(col, sources.find(s => s.file === col.src), list, topics));
     changed += writeIfChanged(path.join(OUT, 'index.html'), indexPage(list, topics));
     for (const t of topics) changed += writeIfChanged(path.join(OUT, t.slug, 'index.html'), topicPage(t, topics, list.length));
     changed += writeIfChanged(MANIFEST, JSON.stringify(list, null, 2) + '\n');
