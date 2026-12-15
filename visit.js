@@ -64,7 +64,13 @@
     var page = location.pathname;
     try { page = decodeURIComponent(page); } catch (e) {}
 
-    var body = JSON.stringify({ action: 'visit', page: page, vid: vid, ref: ref, entry: entry, app: app, src: src.slice(0, 30), kw: kw.slice(0, 60), me: me });
+    // 방문자 종류 구분용: 브라우저 정보(검색·AI 로봇은 여기에 이름이 있음), 자동화 브라우저 표시, 화면 크기 (사람을 특정하지 않는 기술 정보)
+    var wd = false, scr = '';
+    try { wd = navigator.webdriver === true; } catch (e) {}
+    try { scr = screen.width + 'x' + screen.height; } catch (e) {}
+
+    var body = JSON.stringify({ action: 'visit', page: page, vid: vid, ref: ref, entry: entry, app: app, src: src.slice(0, 30), kw: kw.slice(0, 60), me: me,
+      ua: ua.slice(0, 300), wd: wd, scr: scr });
     if (navigator.sendBeacon) {
       navigator.sendBeacon(URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
     } else {
