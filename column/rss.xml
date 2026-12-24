@@ -7,6 +7,14 @@
     <description>강동구·천호역 김하원 세무사가 양도세·상속세·증여세·사업자 세금을 판례와 실제 상담 경험으로 풀어 쓴 세무사 칼럼입니다.</description>
     <language>ko</language>
     <item>
+      <title>분양권 취득일은 당첨일이 아니라 분양계약일, 비과세와 중과가 갈린 두 사건 (대법원 2024두54560·조심 2026인0222)</title>
+      <link>https://gangnamtax.co.kr/column/224521951742.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224521951742.html</guid>
+      <description>분양권을 언제 취득한 것으로 보느냐에 따라 주택 수와 1주택 + 1분양권 비과세가 달라집니다. 2026년 대법원 판결과 조세심판원 결정이 모두 분양계약일을 기준으로 본 이유와 환급·매도 전 점검할 점을 정리했습니다.</description>
+      <category>양도소득세</category>
+      <pubDate>Wed, 23 Dec 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>분양 잔금 전에 맺은 전세계약, 상생임대 직전임대차계약으로 인정될까? 조세심판원 결정(조심 2026서2935)</title>
       <link>https://gangnamtax.co.kr/column/224514290420.html</link>
       <guid isPermaLink="true">https://gangnamtax.co.kr/column/224514290420.html</guid>
@@ -317,6 +325,38 @@
       <description>2026 세제개편안으로 1세대 1주택 장기보유특별공제가 거주기간 중심의 장기거주소득공제로 바뀌고 공제 한도가 생깁니다. 양도 시기별 공제율과 거주하지 않은 1주택, 초고가주택의 세부담 변화를 사례로 계산했습니다.</description>
       <category>양도소득세</category>
       <pubDate>Wed, 05 Aug 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>개인사업자 법인전환, 세금만 보고 결정해도 될까? 전환이 유리한 사업장의 3가지 조건</title>
+      <link>https://gangnamtax.co.kr/column/224362977704.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224362977704.html</guid>
+      <description>법인으로 바꾼다고 세금이 늘 줄지는 않습니다. 이익을 모두 배당으로 가져가면 부담이 늘 수도 있습니다. 이익 재투자, 성실신고확인, 대외 신용과 승계라는 세 가지 기준으로 법인전환이 맞는 사업장을 정리했습니다.</description>
+      <category>법인세</category>
+      <pubDate>Sun, 02 Aug 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>가업상속공제 최대 600억, 우리 회사도 받을 수 있을까? 대표자·자녀 요건과 5년 사후관리 점검</title>
+      <link>https://gangnamtax.co.kr/column/224359187687.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224359187687.html</guid>
+      <description>10년 이상 경영한 중소기업을 자녀에게 물려줄 때 최대 600억 원까지 공제하는 가업상속공제의 한도, 부모와 자녀가 갖출 요건, 상속 후 5년 동안 지켜야 할 조건을 정리했습니다.</description>
+      <category>상속세</category>
+      <pubDate>Wed, 29 Jul 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>재개발·재건축 대체주택 비과세, 1년을 살았는데도 안 되는 경우는? 취득·거주 시점별 요건 정리</title>
+      <link>https://gangnamtax.co.kr/column/224356522932.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224356522932.html</guid>
+      <description>재개발·재건축 공사 기간에 살려고 산 대체주택은 요건을 갖추면 양도세가 비과세됩니다. 취득 시점과 거주 시점, 신축주택 입주까지 다섯 가지 요건과 완공 후 거주는 인정하지 않은 최신 예규를 정리했습니다.</description>
+      <category>양도소득세</category>
+      <pubDate>Sun, 26 Jul 2026 23:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>임대주택을 포괄양수도로 샀다면 거주주택 비과세 임대기간은 언제부터 셀까? 구청과 세무서의 다른 기준</title>
+      <link>https://gangnamtax.co.kr/column/224349301756.html</link>
+      <guid isPermaLink="true">https://gangnamtax.co.kr/column/224349301756.html</guid>
+      <description>임대사업자 지위를 넘겨받은 주택이라도 거주주택 비과세의 임대기간은 이전 주인의 기간을 이어받지 못합니다. 지자체와 국세청의 승계 기준 차이, 10년 임대의무기간과 사후관리를 정리했습니다.</description>
+      <category>양도소득세</category>
+      <pubDate>Wed, 22 Jul 2026 23:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
